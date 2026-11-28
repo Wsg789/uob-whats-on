@@ -14,7 +14,7 @@ const EVENTS = [
 {"d": "2026-11-29", "t": "17:15 (meet at Medical School foyer; or 18:00 at Farro's)", "s": "Islamic Medical Association", "e": "IMAN Sisters' Dinner", "l": "Farro's, Mansfield Road", "h": "imannotts"},
 {"d": "2026-11-29", "t": "19:30 (doors 19:00)", "s": "Players Society (SB)", "e": "SB Players panto: The Princess and the Pauper (ticketed)", "l": "A32 Charnwood Room, Sutton Bonington Campus", "h": "sbplayers"},
 {"d": "2026-11-29", "t": "TBC", "s": "BladeSoc", "e": "BladeSoc skate session (general practice, indoors)", "l": "Portland Atrium", "h": "bladesoc"},
-{"d": "2026-11-30", "t": "17:00", "s": "Faculty of Arts Society", "e": "Faculty of Arts Society vision board social", "l": "The Three Wheatsheaves, Derby Rd, Lenton, Nottingham NG7 2GQ", "h": "uonfoasoc"},
+{"d": "2026-11-30", "t": "17:00-19:00", "s": "Faculty of Arts Society", "e": "Vision board making social (£10 bar minimum; magazine donations welcome)", "l": "The Three Wheatsheaves, Derby Rd, Lenton, Nottingham NG7 2GQ", "h": "uonfoasoc"},
 {"d": "2026-11-30", "t": "18:00-19:00", "s": "Economics and Finance Society", "e": "Speaker event: Thomas O'Hara, GAM Investments (NEFS members, sign-up)", "l": "A41 Clive Granger", "h": "uonnefs"},
 {"d": "2026-11-30", "t": "18:00-20:00", "s": "Black Feminist Society", "e": "Threads of Diaspora: fashion, feminism and culture debate night (with Fashion Society)", "l": "LG13 Trent Building", "h": "uonblackfemsoc"},
 {"d": "2026-11-30", "t": "19:00-21:00", "s": "Bharatanatyam and Kathak Society", "e": "Bharatanatyam class: Unnakul Naane (open to all levels)", "l": "Portland Building E44", "h": "uon_bks"},

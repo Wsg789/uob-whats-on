@@ -1,5 +1,32 @@
 {
   "note": "Fixes Nottingham societies have asked for. Same format as the root corrections.json.",
-  "corrections": [],
+  "corrections": [
+    {
+      "handle": "uonfoasoc",
+      "date": "2026-11-30",
+      "match": "vision",
+      "action": "replace",
+      "set": {
+        "t": "17:00-19:00",
+        "s": "Faculty of Arts Society",
+        "e": "Vision board making social (£10 bar minimum; magazine donations welcome)",
+        "l": "The Three Wheatsheaves, Derby Rd, Lenton, Nottingham NG7 2GQ"
+      },
+      "note": "From the society's own post (vision board, 5-7pm, £10 bar minimum), sent by the owner 28 Nov 2026"
+    },
+    {
+      "handle": "uonfoasoc",
+      "date": "2026-11-30",
+      "match": "vision",
+      "action": "add",
+      "set": {
+        "t": "17:00-19:00",
+        "s": "Faculty of Arts Society",
+        "e": "Vision board making social (£10 bar minimum; magazine donations welcome)",
+        "l": "The Three Wheatsheaves, Derby Rd, Lenton, Nottingham NG7 2GQ"
+      },
+      "note": "From the society's own post (vision board, 5-7pm, £10 bar minimum), sent by the owner 28 Nov 2026"
+    }
+  ],
   "never_list": []
 }
