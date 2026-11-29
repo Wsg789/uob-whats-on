@@ -95,15 +95,15 @@
     {
       "handle": "warwick__livies",
       "date": "2026-12-02",
-      "match": "Bauble",
+      "match": "Karaoke",
       "action": "add",
       "set": {
-        "t": "18:00",
+        "t": "19:00",
         "s": "Warwick Livies",
-        "e": "Bauble decorating with Warwick Language Society (paid)",
-        "l": "OC0.04"
+        "e": "Olivia Rodrigo Karaoke",
+        "l": "R0.21"
       },
-      "note": "DM from @warwick__livies (Olivia Rodrigo music appreciation society), added on the owner's instruction 28 Nov 2026"
+      "note": "DM from @warwick__livies, 29 Nov 2026 (replaces the bauble decorating listing)"
     }
   ],
   "never_list": []
