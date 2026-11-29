@@ -1,5 +1,19 @@
 {
   "note": "Fixes Manchester societies have asked for. Same format as the root corrections.json.",
-  "corrections": [],
+  "corrections": [
+    {
+      "handle": "manchesterjsoc",
+      "date": "2026-12-03",
+      "match": "Rich",
+      "action": "add",
+      "set": {
+        "t": "16:30",
+        "s": "Jewish Society",
+        "e": "Antisemitism Awareness Week talk with Dr Dave Rich (CST Director of Policy, author of From Be’eri to Bondi)",
+        "l": "Club Academy"
+      },
+      "note": "DM from @manchesterjsoc, 29 Nov 2026"
+    }
+  ],
   "never_list": []
 }

@@ -78,6 +78,7 @@ const EVENTS = [
 {"d": "2026-12-03", "t": "14:00-15:00", "s": "Want Not Waste (SA)", "e": "Want Not Waste sewing machine workshop: heatable rice pouches (ticketed)", "l": "WnW Shop, SU ground floor", "h": "wantnotwastemcr"},
 {"d": "2026-12-03", "t": "15:00-18:00", "s": "Diversify Politics", "e": "Christmas Games Night", "l": "University Place, Room 5.211", "h": "uomdiversifypolitics"},
 {"d": "2026-12-03", "t": "16:00", "s": "Balkan Society", "e": "Insight Day: Diplomacy & Culture, with Romanian and Moldovan Society and EuroSoc", "l": "Consulate General of Romania in Manchester, 9 Cooper Street, Manchester, M2 2FW", "h": "uombalkansociety"},
+{"d": "2026-12-03", "t": "16:30", "s": "Jewish Society", "e": "Antisemitism Awareness Week talk with Dr Dave Rich (CST Director of Policy, author of From Be’eri to Bondi)", "l": "Club Academy", "h": "manchesterjsoc"},
 {"d": "2026-12-03", "t": "17:00-18:00", "s": "BSc Economics", "e": "Deloitte webinar: Security Cleared roles in Government and Public Sector (members only)", "l": "Virtual", "h": "uom.bsceconomics"},
 {"d": "2026-12-03", "t": "17:00-20:00", "s": "North West Biotech Initiative", "e": "Neurotech Conference: talks, Q&A and networking, with UoM Neurotechnology Society (ticketed)", "l": "Manchester Institute of Biotechnology", "h": "northwestbiotech"},
 {"d": "2026-12-03", "t": "17:30-20:30", "s": "Islamic Society (ISoc)", "e": "Scholarships & Senators: Palestinian scholarships campaign evening, with Friends of Palestine", "l": "1.218 Uni Place", "h": "manchesterisoc"},
