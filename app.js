@@ -276,3 +276,74 @@
   var s = document.getElementById("uni");
   if (s) s.addEventListener("change", function () { if (s.value) location.href = s.value; });
 })();
+
+// Installable app (30 Nov 2026): service worker, remembered university, install hint.
+// The installed app opens "/?source=pwa"; a script in the root index.html sends it on to the saved "uwo-home".
+(function () {
+  "use strict";
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(function () {});
+
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  // Remember this listing page ("/" or "/warwick/") as the student's university.
+  var home = location.pathname.replace(/index\.html$/, "");
+  if (home.slice(-1) !== "/") home += "/";
+  if (/^\/([a-z]+\/)?$/.test(home)) set("uwo-home", home);
+
+  // Install hint: a slim bar at the bottom, never inside the installed app, gone for good once dismissed.
+  var standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+  if (standalone || get("uwo-install-dismissed") === "1") return;
+
+  var CLOSE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>';
+  var SHARE = '<svg class="share-ico" role="img" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Share"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+  var bar = null;
+  function show(html, onInstall) {
+    if (bar) return;
+    bar = document.createElement("div");
+    bar.className = "install-bar";
+    bar.setAttribute("role", "region");
+    bar.setAttribute("aria-label", "Install the app");
+    bar.innerHTML = '<img src="/icons/icon-192.png" alt="">' + "<p>" + html + "</p>" +
+      (onInstall ? '<button type="button" class="install-btn">Install app</button>' : "") +
+      '<button type="button" class="install-close" aria-label="Dismiss" title="Dismiss">' + CLOSE + "</button>";
+    bar.querySelector(".install-close").addEventListener("click", function () { set("uwo-install-dismissed", "1"); hide(); });
+    if (onInstall) bar.querySelector(".install-btn").addEventListener("click", onInstall);
+    document.body.appendChild(bar);
+    document.body.classList.add("has-install-bar");
+  }
+  function hide() {
+    if (bar) bar.remove();
+    bar = null;
+    document.body.classList.remove("has-install-bar");
+  }
+
+  // iPhone and iPad: Safari has no install prompt, so explain Add to Home Screen.
+  // Only real Safari: Chrome, Firefox, Edge and in-app browsers (Instagram, Facebook, Google app) are left out.
+  var ua = navigator.userAgent;
+  var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var safari = /Safari\//.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA\/|Instagram|FBAN|FBAV|Line\//.test(ua);
+  if (ios && safari) {
+    setTimeout(function () {
+      show("<b>Add What&rsquo;s On to your home screen:</b> tap Share " + SHARE + ", then Add to Home Screen.");
+    }, 2500);
+    return;
+  }
+
+  // Android and desktop Chrome / Edge: keep the browser's install prompt for our own button.
+  var deferred = null;
+  window.addEventListener("beforeinstallprompt", function (ev) {
+    ev.preventDefault();
+    deferred = ev;
+    show("<b>What&rsquo;s On as an app:</b> this week&rsquo;s society events, one tap away.", function () {
+      if (!deferred) return;
+      deferred.prompt();
+      deferred.userChoice.then(function (choice) {
+        if (choice && choice.outcome === "dismissed") set("uwo-install-dismissed", "1");
+      }).catch(function () {});
+      deferred = null;
+      hide();
+    });
+  });
+  window.addEventListener("appinstalled", function () { deferred = null; hide(); });
+})();

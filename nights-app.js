@@ -129,3 +129,6 @@
   $("updated").textContent = "List updated " + NIGHTS_META.updated + ".";
   render();
 })();
+
+// Installable app (30 Nov 2026): the same service worker as the listing pages (see sw.js).
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(function () {});

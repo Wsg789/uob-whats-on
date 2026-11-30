@@ -353,3 +353,33 @@ a { color: inherit; }
 .uni-pick select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .uni-pick::after { content: ""; position: absolute; right: 10px; top: 50%; width: 6px; height: 6px; margin-top: -4px;
   border-right: 1.5px solid var(--ink-3); border-bottom: 1.5px solid var(--ink-3); transform: rotate(45deg); pointer-events: none; }
+
+/* ---------- install the app (30 Nov 2026): slim bar at the bottom, shown by app.js ---------- */
+.install-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px max(14px, env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  background: var(--surface); border-top: 1px solid var(--line-strong); box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.07);
+  font-size: 13.5px; line-height: 1.35; color: var(--ink-2);
+}
+.install-bar img { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 7px; }
+.install-bar p { margin: 0; flex: 1 1 auto; min-width: 0; }
+.install-bar p b { color: var(--ink); font-weight: 600; }
+.install-bar .share-ico { display: inline-block; vertical-align: -3px; color: var(--accent); }
+.install-btn {
+  flex: 0 0 auto; padding: 7px 13px; border: 0; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+  font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
+}
+.install-btn:hover { filter: brightness(1.06); }
+.install-close {
+  flex: 0 0 auto; display: inline-grid; place-items: center; width: 30px; height: 30px; margin-right: -6px; padding: 0;
+  border: 0; border-radius: 6px; background: transparent; color: var(--ink-3); cursor: pointer;
+}
+.install-close:hover { background: var(--surface-2); color: var(--ink); }
+@media (min-width: 741px) {
+  .install-bar { left: 50%; right: auto; bottom: 16px; transform: translateX(-50%); width: min(560px, calc(100% - 32px));
+    border: 1px solid var(--line-strong); border-radius: 10px; }
+}
+/* keep the footer and the toast clear of the bar while it is shown */
+body.has-install-bar { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+body.has-install-bar .toast { bottom: calc(76px + env(safe-area-inset-bottom)); }

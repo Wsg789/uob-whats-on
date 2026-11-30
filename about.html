@@ -5,11 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="What's On">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=10">
 <title>About – whatson</title>
 <meta name="description" content="What whatson is, how it started at the University of Birmingham, and how societies can fix or remove a listing.">
 </head>
@@ -64,7 +70,7 @@
     </div>
 
     <h2>Privacy</h2>
-    <p>whatson has no accounts, no adverts and no cookies. Visits are counted anonymously with GoatCounter, which records the page, the site you came from and your screen size, and stores nothing that identifies you. The only thing saved on your device is your filter preference. The pages load their fonts from Google Fonts, which means Google receives your IP address when a page loads.</p>
+    <p>whatson has no accounts, no adverts and no cookies. Visits are counted anonymously with GoatCounter, which records the page, the site you came from and your screen size, and stores nothing that identifies you. The only things saved on your device are your filter preferences, the university you last looked at (so the installed app opens on it), whether you closed the &ldquo;add to home screen&rdquo; tip, and a copy of the pages so they still open offline. The pages load their fonts from Google Fonts, which means Google receives your IP address when a page loads.</p>
 
     <h2>Who runs this</h2>
     <p>whatson is run by students in their own time. It started at the University of Birmingham and is not affiliated with, or endorsed by, any university or students&rsquo; union, including the University of Birmingham, the Guild of Students, Aston University, Aston Students&rsquo; Union, the University of Bristol, Bristol SU, the University of Edinburgh, the Edinburgh University Students&rsquo; Association (EUSA), King&rsquo;s College London, KCLSU, the University of Manchester, the University of Manchester Students&rsquo; Union, the University of Nottingham, the University of Nottingham Students&rsquo; Union, Queen Mary University of London, QMSU, University College London, Students&rsquo; Union UCL, the University of Warwick or Warwick SU.</p>
@@ -80,6 +86,7 @@
     </nav>
   </div>
 </footer>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(function () {});</script>
 <script data-goatcounter="https://uobwhatson.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
