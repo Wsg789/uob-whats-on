@@ -140,7 +140,7 @@ a { color: inherit; }
 
 /* desktop: time | event and society | room | actions */
 .ev {
-  position: relative; display: grid; grid-template-columns: 96px minmax(0, 1.55fr) minmax(195px, 0.95fr) 68px;
+  position: relative; display: grid; grid-template-columns: 96px minmax(0, 1.55fr) minmax(195px, 0.95fr) 102px;
   gap: 2px 20px; padding: 15px 0; border-bottom: 1px solid var(--line); align-items: start; transition: background-color 0.25s ease;
 }
 .ev.menu-open { z-index: 35; }
@@ -383,3 +383,42 @@ a { color: inherit; }
 /* keep the footer and the toast clear of the bar while it is shown */
 body.has-install-bar { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
 body.has-install-bar .toast { bottom: calc(76px + env(safe-area-inset-bottom)); }
+
+/* ---------- saved events (30 Nov 2026): heart on each row, "Saved (n)" beside the room filter ---------- */
+.tools-end { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+.saved-btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px 0 10px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font: inherit; font-size: 13.5px; font-weight: 500;
+  cursor: pointer; white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.saved-btn:hover { border-color: var(--line-strong); color: var(--ink); }
+.saved-btn svg { color: var(--accent); }
+.saved-btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.saved-btn[aria-pressed="true"] svg path { fill: currentColor; }
+.save-btn[aria-pressed="true"] { color: var(--accent); }
+.save-btn[aria-pressed="true"] svg path { fill: currentColor; }
+.save-btn[aria-pressed="true"]:hover { color: var(--accent); }
+.saved-banner { padding-top: 12px; }
+@media (max-width: 740px) {
+  .tools-end { flex: 1 1 100%; justify-content: space-between; }
+  .ev-acts { gap: 0; }
+  .ev-acts .icon-btn { width: 30px; }
+}
+
+/* ---------- app waiting list card (shown only when WAITLIST_URL is set in app.js) ---------- */
+.waitlist-card {
+  position: relative; margin: 22px 0 6px; padding: 16px 46px 16px 18px; background: var(--surface);
+  border: 1px solid var(--line); border-left: 2.5px solid var(--accent); border-radius: 8px;
+}
+.waitlist-card h2 { margin: 0 0 4px; font-family: var(--font-display); font-size: 17.5px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+.waitlist-card p { margin: 0 0 12px; font-size: 14px; color: var(--ink-2); max-width: 60ch; }
+.waitlist-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.waitlist-join {
+  display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border-radius: 6px; background: var(--accent);
+  color: var(--accent-ink); font-size: 13.5px; font-weight: 600; text-decoration: none; white-space: nowrap;
+}
+.waitlist-join:hover { filter: brightness(1.08); }
+.waitlist-privacy { font-size: 12.5px; color: var(--ink-3); text-underline-offset: 3px; }
+.waitlist-privacy:hover { color: var(--accent); }
+.waitlist-close { position: absolute; top: 8px; right: 8px; }
+.install-bar .install-wl { color: var(--accent); font-weight: 600; text-underline-offset: 3px; white-space: nowrap; }

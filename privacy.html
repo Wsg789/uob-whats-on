@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="What's On">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css?v=11">
+<title>Privacy – whatson</title>
+<meta name="description" content="How Uni What's On (whatson), an unofficial student-run listing of university society events, handles your information.">
+<link rel="canonical" href="https://uniwhatson.co.uk/privacy.html">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <div class="brand-group">
+      <a class="brand" href="./" aria-label="whatson home">whatson<i>.</i></a>
+      <span class="brand-sub">Uni society events</span>
+    </div>
+    <nav class="nav" aria-label="Main">
+      <a href="./">Events</a>
+      <a href="nights"><span class="hide-sm">Student nights</span><span class="show-sm">Nights</span></a>
+      <a href="about.html">About</a>
+      <a class="hide-sm" href="about.html#societies">For societies</a>
+    </nav>
+  </div>
+</header>
+<script>
+// Shared pages follow the student's university (30 Nov 2026): Events, logo and Instagram go to the listing page
+// they last viewed (localStorage "uwo-home", saved by app.js); "Student nights" shows for Birmingham only.
+(function () {
+  var home = null;
+  try { home = localStorage.getItem("uwo-home"); } catch (e) {}
+  if (!home || !/^\/[a-z]+\/$/.test(home)) return;
+  var uni = home.slice(1, -1);
+  var NAMES = { aston: "Aston", bristol: "Bristol", edinburgh: "Edinburgh", kcl: "King's", manchester: "Manchester",
+    nottingham: "Nottingham", qmul: "Queen Mary", ucl: "UCL", warwick: "Warwick" };
+  var IG = { aston: "astonwhatson", bristol: "bristolwhatson", edinburgh: "edinburghwhatson", manchester: "uomwhatson",
+    nottingham: "nottswhatson", warwick: "warwickwhatson" };
+  if (!NAMES[uni]) return;
+  var head = document.querySelector(".site-head");
+  if (head) {
+    var links = head.querySelectorAll("a");
+    for (var i = 0; i < links.length; i++) {
+      var h = links[i].getAttribute("href");
+      if (h === "./" || h === "/") links[i].setAttribute("href", home);
+      else if (h === "nights" || h === "/nights") links[i].parentNode.removeChild(links[i]);
+    }
+    var sub = head.querySelector(".brand-sub");
+    if (sub) sub.textContent = NAMES[uni] + " society events";
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    var a = document.querySelectorAll('footer a[href="https://www.instagram.com/uobwhatson/"]');
+    for (var j = 0; j < a.length; j++) {
+      if (IG[uni]) a[j].setAttribute("href", "https://www.instagram.com/" + IG[uni] + "/");
+    }
+  });
+})();
+</script>
+<main class="wrap">
+  <article class="prose">
+    <h1>Privacy</h1>
+    <p>This is how Uni What&rsquo;s On handles information, in plain English. Last updated 30 November 2026.</p>
+
+    <h2>Who we are</h2>
+    <p><strong>Uni What&rsquo;s On</strong> (whatson, uniwhatson.co.uk) is an unofficial listing of university society events, run by students in their own time. It is not run by, or connected to, any university or students&rsquo; union.</p>
+    <p><strong>Contact:</strong> message <a href="https://www.instagram.com/uobwhatson/" target="_blank" rel="noopener">@uobwhatson</a> or <a href="about.html#societies">the account for your university</a> on Instagram.</p>
+
+    <h2>What we collect</h2>
+    <p><strong>1. Anonymous counts.</strong> We count visits, and how often each event is saved, with GoatCounter. It uses no cookies, records no names and does not track you across other sites. A save is counted against the event (its name and society), never against you.</p>
+    <p><strong>2. Things kept only on your device.</strong> Your saved events, the university you last looked at, the filters you chose, tips you closed and an offline copy of the pages are stored in your browser. They are never sent to us. Clearing your browser&rsquo;s site data removes them.</p>
+    <p><strong>3. The app waiting list, only if you join it.</strong> If you sign up, we ask for your email address, your university, your year of study, what you are interested in, and your consent. We use this only to tell you when the What&rsquo;s On app launches and about its beta. We keep it until 12 months after the app launches, or until you ask us to delete it, whichever comes first. It is stored with our form provider. We never sell it or share it with anyone else.</p>
+    <p>The pages load their fonts from Google Fonts, so Google receives your IP address when a page loads. Links to Instagram take you to Instagram, which has its own privacy policy.</p>
+
+    <h2>Unsubscribe or have your details deleted</h2>
+    <p>Every email we send has an unsubscribe link. You can also message us on Instagram and we will delete your waiting-list details. You can withdraw your consent at any time.</p>
+
+    <h2>Event listings</h2>
+    <p>Event details come from societies&rsquo; public Instagram posts. Societies can ask us to change or remove a listing, or to stop listing them altogether; see <a href="about.html#societies">For societies</a>.</p>
+
+    <h2>Your rights</h2>
+    <p>Under UK data protection law (UK GDPR) you can ask us for a copy of the information we hold about you, ask us to correct it, and ask us to delete it. If you are unhappy with how we handle your information, you can complain to the Information Commissioner&rsquo;s Office (ICO): <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener">ico.org.uk/make-a-complaint</a>.</p>
+  </article>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>whatson</strong> is an unofficial student project. It is not run by any university or students&rsquo; union. Details come from each society&rsquo;s public posts, so check with the society before you travel.</p>
+    <nav aria-label="Footer">
+      <a href="about.html">About</a>
+      <a href="privacy.html" aria-current="page">Privacy</a>
+      <a href="about.html#societies">Fix or remove a listing</a>
+      <a href="https://www.instagram.com/uobwhatson/" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+  </div>
+</footer>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(function () {});</script>
+<script data-goatcounter="https://uobwhatson.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

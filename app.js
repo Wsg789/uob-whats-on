@@ -1,5 +1,11 @@
 // whatson: listing page. Reads EVENTS and META from events.js (replaced every Monday).
 // Layout and interaction from the Gemini 4 Argon design (18 Nov 2026); dates, live state and calendar links use the real clock.
+
+// App waiting list (30 Nov 2026). The owner sets this to the sign-up form link once the ICO data protection fee check
+// is done (done 30 Nov 2026). While it is empty, the waiting-list card and the link in the install bar stay hidden.
+const WAITLIST_URL = "https://docs.google.com/forms/d/e/1FAIpQLSflGzaEvcTeASu1brds_N9xTJx6mT1alc272tkUST6B-eZDpg/viewform";
+function whatsonWaitlistUrl() { return typeof WAITLIST_URL === "string" && /^https:\/\//.test(WAITLIST_URL) ? WAITLIST_URL : ""; }
+
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
@@ -43,21 +49,109 @@
   for (var i = 0; i < 7; i++) week.push(addDays(todayIso, i));
   var lastDay = week[6];
   var seen = {};
-  var events = EVENTS.filter(function (e) { return e.d >= todayIso; }).map(function (e) {
+  function toEvent(e) {
     var id = "ev-" + e.d + "-" + slug(e.s) + "-" + slug(e.e), n = 2;
     while (seen[id]) id = id.replace(/-\d+$/, "") + "-" + n++;
     seen[id] = true;
     var s = e.s.trim(), name = e.e.trim(), l = e.l.trim();
     return { id: id, d: e.d, time: parseTime(e.t), soc: s, name: name, loc: l, room: hasRoom(l), handle: e.h,
-      blob: (s + " " + name + " " + l + " @" + e.h).toLowerCase() };
-  }).sort(function (a, b) {
+      blob: (s + " " + name + " " + l + " @" + e.h).toLowerCase(), raw: e, key: saveKey(e) };
+  }
+  function byWhen(a, b) {
     return a.d < b.d ? -1 : a.d > b.d ? 1 : (a.time.tbc ? 9999 : a.time.start) - (b.time.tbc ? 9999 : b.time.start) || a.soc.localeCompare(b.soc);
-  });
+  }
 
-  var state = { day: todayIso, q: "", room: false, menu: null, target: null };
+  // ---------- saved events (30 Nov 2026): kept ONLY on this device, in localStorage "uwo-saved" ----------
+  // Key: "<university path>|<date>|<handle>|<event name>", handle and name lower-cased with every run of other
+  // characters collapsed to "-". It does not depend on row order or the listing's id, so a saved event keeps its
+  // state through the 60-second refresh and the weekly rebuild of events.js.
+  var SAVED_KEY = "uwo-saved";
+  var uniPath = location.pathname.replace(/index\.html$/, "");   // "/" (Birmingham) or "/warwick/"
+  if (uniPath.slice(-1) !== "/") uniPath += "/";
+  var uniSlug = (/^\/([a-z]+)\/$/.exec(uniPath) || [0, "uob"])[1];
+  function norm(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+  function saveKey(e) { return uniPath + "|" + e.d + "|" + norm(e.h) + "|" + norm(e.e); }
+  var savedMem = null;   // in-memory copy, so saving still works during this visit when storage is blocked
+  function readSaved() {
+    if (savedMem) return savedMem;
+    var o = null;
+    try { o = JSON.parse(localStorage.getItem(SAVED_KEY) || "{}"); } catch (err) { o = null; }
+    savedMem = o && typeof o === "object" && !Array.isArray(o) ? o : {};
+    return savedMem;
+  }
+  function writeSaved(o) {
+    savedMem = o;
+    try { localStorage.setItem(SAVED_KEY, JSON.stringify(o)); } catch (err) {}
+  }
+  (function prunePast() {   // saved events drop off after their date (any university's: past is past)
+    var o = readSaved(), changed = false;
+    Object.keys(o).forEach(function (k) {
+      var v = o[k];
+      if (!v || typeof v !== "object" || typeof v.d !== "string" || v.d < todayIso) { delete o[k]; changed = true; }
+    });
+    if (changed) writeSaved(o);
+  })();
+  function isSaved(e) { return Object.prototype.hasOwnProperty.call(readSaved(), e.key); }
+
+  var events = EVENTS.filter(function (e) { return e.d >= todayIso; }).map(toEvent).sort(byWhen);
+
+  var state = { day: todayIso, q: "", room: false, menu: null, target: null, saved: false };
   try { state.room = localStorage.getItem("whatson.room") === "1"; } catch (e) {}
   els.room.checked = state.room;
   function inDay(e, day) { return day === "later" ? e.d > lastDay : e.d === day; }
+
+  // Upcoming saved events of THIS university: the current listing when the event is still in it, otherwise the copy
+  // kept when it was saved (so an event that drops out of a rebuilt list stays visible until its date).
+  var savedExtra = [];
+  function savedEvents() {
+    var o = readSaved(), have = {}, out = [];
+    events.forEach(function (e) { if (isSaved(e)) { have[e.key] = true; out.push(e); } });
+    savedExtra = savedExtra.filter(function (e) { return o[e.key] && !have[e.key]; });
+    savedExtra.forEach(function (e) { have[e.key] = true; });
+    Object.keys(o).forEach(function (k) {
+      var v = o[k];
+      if (k.indexOf(uniPath + "|") !== 0 || have[k] || !v || !/^\d{4}-\d{2}-\d{2}$/.test(v.d) || v.d < todayIso) return;
+      if ([v.d, v.s, v.e, v.h].some(function (x) { return typeof x !== "string" || !x.trim(); })) return;
+      var e = toEvent({ d: v.d, t: typeof v.t === "string" ? v.t : "", s: v.s, e: v.e, l: typeof v.l === "string" ? v.l : "", h: v.h });
+      if (e.key === k) { savedExtra.push(e); have[k] = true; }
+    });
+    return out.concat(savedExtra).sort(byWhen);
+  }
+  function findEvent(id) { return events.concat(savedExtra).filter(function (x) { return x.id === id; })[0]; }
+  function toggleSave(e) {
+    var o = readSaved(), now = !isSaved(e), r = e.raw;
+    if (now) o[e.key] = { d: r.d, t: r.t, s: r.s, e: r.e, l: r.l, h: r.h, savedAt: new Date().toISOString() };
+    else delete o[e.key];
+    writeSaved(o);
+    if (now) {
+      // Anonymous count of saves per event: the event, never the visitor. Nothing is sent if GoatCounter is blocked.
+      try {
+        if (window.goatcounter && typeof window.goatcounter.count === "function") {
+          window.goatcounter.count({ path: "save/" + uniSlug + "/" + e.d + "/" + slug(e.name), title: "Save: " + e.name + " (" + e.soc + ")", event: true });
+        }
+      } catch (err) {}
+    }
+    return now;
+  }
+
+  // "Saved (n)" control beside the room filter (added here, so the ten listing pages need no extra markup)
+  var HEART = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.6 0 5.6 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2Z"/></svg>';
+  var savedBtn = document.createElement("button");
+  savedBtn.type = "button"; savedBtn.className = "saved-btn"; savedBtn.id = "saved-btn";
+  (function placeSavedBtn() {
+    var roomLabel = els.room.closest("label"), tools = roomLabel && roomLabel.parentNode;
+    if (!tools) return;
+    var end = document.createElement("div");
+    end.className = "tools-end";
+    tools.insertBefore(end, roomLabel);
+    end.appendChild(roomLabel);
+    end.appendChild(savedBtn);
+  })();
+  function renderSavedBtn() {
+    var n = savedEvents().length;
+    savedBtn.setAttribute("aria-pressed", String(state.saved));
+    savedBtn.innerHTML = HEART + "<span>Saved (" + n + ")</span>";
+  }
   function count(day) { return events.filter(function (e) { return inDay(e, day) && (!state.room || e.room); }).length; }
   if (!events.some(function (e) { return e.d === todayIso; })) {
     var next = events[0];
@@ -97,7 +191,7 @@
 
   // ---------- day rail ----------
   function renderDays() {
-    var searching = !!state.q.trim();
+    var searching = !!state.q.trim() || state.saved;
     els.days.innerHTML = week.concat(["later"]).map(function (k, idx) {
       var n = count(k), pressed = !searching && state.day === k;
       var top = k === "later" ? "From " + dateOf(addDays(lastDay, 1)).getDate() + " " + dateOf(addDays(lastDay, 1)).toLocaleDateString("en-GB", { month: "short" }) : idx === 0 ? "Today" : shortDay(k);
@@ -166,7 +260,8 @@
       '<a href="https://www.instagram.com/' + encodeURIComponent(e.handle) + '/" target="_blank" rel="noopener" title="@' + esc(e.handle) + ' on Instagram">' +
       esc(e.soc) + '<span class="ig-arr" aria-hidden="true">↗</span></a></div></div>' +
       '<div class="ev-loc' + (e.room ? "" : " none") + '">' + (e.room ? PIN : INFO) + "<span>" + esc(loc) + "</span></div>" +
-      '<div class="ev-acts"><button type="button" class="icon-btn" data-cal="' + esc(e.id) + '" aria-label="Add ' + esc(e.name) + ' to calendar" aria-haspopup="menu" aria-expanded="' + open + '" title="Add to calendar">' + CAL + "</button>" +
+      '<div class="ev-acts"><button type="button" class="icon-btn save-btn" data-save="' + esc(e.id) + '" aria-pressed="' + isSaved(e) + '" aria-label="Save ' + esc(e.name) + '" title="Save on this device">' + HEART + "</button>" +
+      '<button type="button" class="icon-btn" data-cal="' + esc(e.id) + '" aria-label="Add ' + esc(e.name) + ' to calendar" aria-haspopup="menu" aria-expanded="' + open + '" title="Add to calendar">' + CAL + "</button>" +
       '<button type="button" class="icon-btn" data-copy="' + esc(e.id) + '" aria-label="Copy link to ' + esc(e.name) + '" title="Copy link to this event">' + LINK + "</button>" + menu + "</div></article>";
   }
   function dayHead(d, n) {
@@ -174,13 +269,54 @@
     return '<div class="day-head"><h2>' + esc(label) + "</h2><span>" + n + (n === 1 ? " event" : " events") + "</span></div>";
   }
 
-  function renderList() {
-    if (comingSoon) {
-      els.list.innerHTML = '<div class="empty"><b>No events listed yet</b><span>The first weekly list will appear here, with times and rooms. ' +
-        "Societies can message us on Instagram (link at the bottom of the page) to be included.</span></div>";
+  // App waiting-list card: only when WAITLIST_URL is set, never above the listings, gone for good once dismissed.
+  var waitlistDismissed = false;
+  try { waitlistDismissed = localStorage.getItem("uwo-waitlist-dismissed") === "1"; } catch (err) {}
+  var CLOSE_X = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>';
+  function waitlistCard() {
+    var url = whatsonWaitlistUrl();
+    if (!url || waitlistDismissed) return "";
+    return '<aside class="waitlist-card" aria-labelledby="waitlist-title">' +
+      '<button type="button" class="icon-btn waitlist-close" data-waitlist-close aria-label="Dismiss the app waiting list" title="Dismiss">' + CLOSE_X + "</button>" +
+      '<h2 id="waitlist-title">Get the What&rsquo;s On app first</h2>' +
+      "<p>We&rsquo;re building a proper What&rsquo;s On app. Join the waiting list and we&rsquo;ll email you when it launches.</p>" +
+      '<div class="waitlist-acts"><a class="waitlist-join" href="' + esc(url) + '" target="_blank" rel="noopener">Join the waiting list</a>' +
+      '<a class="waitlist-privacy" href="/privacy.html">How we use your details</a></div></aside>';
+  }
+  // Put the card after the third day of a multi-day list, otherwise at the end.
+  function withWaitlist(html) {
+    var card = waitlistCard();
+    if (!card) return html;
+    var heads = 0, at = -1, re = /<div class="day-head">/g, m;
+    while ((m = re.exec(html))) { if (++heads === 4) { at = m.index; break; } }
+    return at < 0 ? html + card : html.slice(0, at) + card + html.slice(at);
+  }
+
+  function renderSavedList(mins) {
+    var rows = savedEvents();
+    var html = '<div class="search-banner saved-banner">Your saved ' + esc(META.uni || "University of Birmingham") + " events, kept only on this device.</div>";
+    if (!rows.length) {
+      els.list.innerHTML = withWaitlist(html + '<div class="empty"><b>Nothing saved yet</b><span>Tap &#9825; on an event to save it here.</span>' +
+        '<button type="button" id="saved-back">Back to the list</button></div>');
       return;
     }
+    var cur = null;
+    rows.forEach(function (e) {
+      if (e.d !== cur) { cur = e.d; html += dayHead(cur, rows.filter(function (r) { return r.d === cur; }).length); }
+      html += row(e, mins);
+    });
+    els.list.innerHTML = withWaitlist(html);
+  }
+
+  function renderList() {
+    if (comingSoon) {
+      els.list.innerHTML = withWaitlist('<div class="empty"><b>No events listed yet</b><span>The first weekly list will appear here, with times and rooms. ' +
+        "Societies can message us on Instagram (link at the bottom of the page) to be included.</span></div>");
+      return;
+    }
+    renderSavedBtn();
     var mins = nowMins(), q = state.q.trim().toLowerCase();
+    if (state.saved) { renderSavedList(mins); return; }
     var rows = events.filter(function (e) {
       if (state.room && !e.room) return false;
       if (q) return q.split(/\s+/).every(function (w) { return e.blob.indexOf(w) > -1; });
@@ -189,8 +325,8 @@
     if (!rows.length) {
       var why = q ? "Nothing coming up matches “" + esc(state.q.trim()) + "”" + (state.room ? " with a room." : ".")
         : state.room ? "No events with a room for this day yet." : "Societies often announce a day or two ahead. Try another day.";
-      els.list.innerHTML = '<div class="empty"><b>' + (q ? "No matching events" : "Nothing listed yet") + "</b><span>" + why + "</span>" +
-        (q || state.room ? '<button type="button" id="reset">Clear search and filter</button>' : "") + "</div>";
+      els.list.innerHTML = withWaitlist('<div class="empty"><b>' + (q ? "No matching events" : "Nothing listed yet") + "</b><span>" + why + "</span>" +
+        (q || state.room ? '<button type="button" id="reset">Clear search and filter</button>' : "") + "</div>");
       return;
     }
     var html = q ? '<div class="search-banner">' + rows.length + (rows.length === 1 ? " event matches" : " events match") + ", from today onwards</div>" : "";
@@ -199,7 +335,7 @@
       if (e.d !== cur) { cur = e.d; html += dayHead(cur, rows.filter(function (r) { return r.d === cur; }).length); }
       html += row(e, mins);
     });
-    els.list.innerHTML = html;
+    els.list.innerHTML = withWaitlist(html);
   }
   function render() { renderSummary(); renderDays(); renderList(); }
 
@@ -221,13 +357,19 @@
   function openHash() {
     var h = decodeURIComponent(location.hash.slice(1));
     if (!h) return;
+    if (h === "saved") {
+      state.saved = true; state.menu = null; state.target = null;
+      state.q = ""; els.q.value = ""; els.clearQ.hidden = true;
+      render();
+      return;
+    }
     var e = events.filter(function (x) { return x.id === h; })[0];
     if (e) {
       if (state.room && !e.room) { state.room = false; els.room.checked = false; }
       state.day = e.d > lastDay ? "later" : e.d; state.target = e.id;
     } else if (h === "later" || week.indexOf(h) > -1) state.day = h;
     else return;
-    state.q = ""; els.q.value = ""; els.clearQ.hidden = true;
+    state.saved = false; state.q = ""; els.q.value = ""; els.clearQ.hidden = true;
     render();
     if (e) requestAnimationFrame(function () { var r = $(e.id); if (r) r.scrollIntoView({ block: "center" }); });
   }
@@ -235,12 +377,27 @@
   // ---------- events ----------
   els.days.addEventListener("click", function (ev) {
     var b = ev.target.closest(".day-btn"); if (!b || b.disabled) return;
-    state.day = b.dataset.day; state.menu = null; state.target = null;
+    state.day = b.dataset.day; state.menu = null; state.target = null; state.saved = false;
     state.q = ""; els.q.value = ""; els.clearQ.hidden = true;
     history.replaceState(null, "", "#" + state.day);
     render();
   });
-  els.q.addEventListener("input", function () { state.q = els.q.value; state.menu = null; els.clearQ.hidden = !state.q; render(); });
+  function leaveSaved() {
+    if (!state.saved) return;
+    state.saved = false;
+    if (location.hash === "#saved") history.replaceState(null, "", location.pathname + location.search);
+  }
+  savedBtn.addEventListener("click", function () {
+    state.menu = null; state.target = null;
+    if (state.saved) { leaveSaved(); }
+    else {
+      state.saved = true;
+      state.q = ""; els.q.value = ""; els.clearQ.hidden = true;
+      history.replaceState(null, "", "#saved");
+    }
+    render();
+  });
+  els.q.addEventListener("input", function () { state.q = els.q.value; state.menu = null; els.clearQ.hidden = !state.q; if (state.q) leaveSaved(); render(); });
   els.q.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && els.q.value) { ev.preventDefault(); els.clearQ.click(); } });
   els.clearQ.addEventListener("click", function () { els.q.value = ""; state.q = ""; els.clearQ.hidden = true; els.q.focus(); render(); });
   els.room.addEventListener("change", function () {
@@ -251,19 +408,47 @@
   els.list.addEventListener("click", function (ev) {
     var t = ev.target;
     if (t.closest("#reset")) { state.q = ""; els.q.value = ""; els.clearQ.hidden = true; state.room = false; els.room.checked = false; try { localStorage.setItem("whatson.room", "0"); } catch (e) {} render(); return; }
+    if (t.closest("#saved-back")) { leaveSaved(); render(); return; }
+    if (t.closest("[data-waitlist-close]")) {
+      waitlistDismissed = true;
+      try { localStorage.setItem("uwo-waitlist-dismissed", "1"); } catch (e) {}
+      var card = t.closest(".waitlist-card"); if (card) card.remove();
+      return;
+    }
+    var sv = t.closest("[data-save]");
+    if (sv) {
+      var e0 = findEvent(sv.dataset.save);
+      if (!e0) return;
+      var on = toggleSave(e0);
+      if (state.saved) {
+        // the row leaves the Saved list: re-render and keep keyboard focus nearby
+        var next = sv.closest(".ev"), nextId = null;
+        while (next && (next = next.nextElementSibling)) if (next.classList.contains("ev")) { nextId = next.id; break; }
+        renderList();
+        var f = nextId && $(nextId) ? $(nextId).querySelector("[data-save]") : null;
+        (f || savedBtn).focus();
+      } else {
+        sv.setAttribute("aria-pressed", String(on));   // update in place so focus stays on the button
+        renderSavedBtn();
+      }
+      if (on) toast("Saved on this device. Find it under Saved.");
+      return;
+    }
     var cal = t.closest("[data-cal]");
     if (cal) { ev.stopPropagation(); state.menu = state.menu === cal.dataset.cal ? null : cal.dataset.cal; renderList(); return; }
     var ics = t.closest("[data-ics]");
-    if (ics) { ev.stopPropagation(); var e1 = events.filter(function (x) { return x.id === ics.dataset.ics; })[0]; state.menu = null; renderList(); if (e1) downloadIcs(e1); return; }
+    if (ics) { ev.stopPropagation(); var e1 = findEvent(ics.dataset.ics); state.menu = null; renderList(); if (e1) downloadIcs(e1); return; }
     if (t.closest("[data-close]")) { setTimeout(function () { state.menu = null; renderList(); }, 0); return; }
     var cp = t.closest("[data-copy]");
-    if (cp) { var e2 = events.filter(function (x) { return x.id === cp.dataset.copy; })[0]; if (e2) copyLink(e2, cp); }
+    if (cp) { var e2 = findEvent(cp.dataset.copy); if (e2) copyLink(e2, cp); }
   });
   document.addEventListener("click", function (ev) {
     if (state.menu && !ev.target.closest(".cal-menu") && !ev.target.closest("[data-cal]")) { state.menu = null; renderList(); }
   });
   document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && state.menu) { state.menu = null; renderList(); } });
   window.addEventListener("hashchange", openHash);
+  // saved in another tab: read the store again
+  window.addEventListener("storage", function (ev) { if (ev.key === SAVED_KEY || ev.key === null) { savedMem = null; if (!state.menu) renderList(); } });
   // keep "On now" and finished events current while the page stays open
   setInterval(function () { if (!state.menu) { renderSummary(); renderList(); } }, 60000);
 
@@ -304,6 +489,9 @@
     bar.className = "install-bar";
     bar.setAttribute("role", "region");
     bar.setAttribute("aria-label", "Install the app");
+    var wl = whatsonWaitlistUrl();
+    if (wl) html += ' <a class="install-wl" href="' + wl.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;") +
+      '" target="_blank" rel="noopener">Join the app waiting list</a>';
     bar.innerHTML = '<img src="/icons/icon-192.png" alt="">' + "<p>" + html + "</p>" +
       (onInstall ? '<button type="button" class="install-btn">Install app</button>' : "") +
       '<button type="button" class="install-close" aria-label="Dismiss" title="Dismiss">' + CLOSE + "</button>";

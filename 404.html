@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/styles.css?v=10">
+<link rel="stylesheet" href="/styles.css?v=11">
 <title>Page not found – whatson</title>
 </head>
 <body>
@@ -33,6 +33,38 @@
     </nav>
   </div>
 </header>
+<script>
+// Shared pages follow the student's university (30 Nov 2026): Events, logo and Instagram go to the listing page
+// they last viewed (localStorage "uwo-home", saved by app.js); "Student nights" shows for Birmingham only.
+(function () {
+  var home = null;
+  try { home = localStorage.getItem("uwo-home"); } catch (e) {}
+  if (!home || !/^\/[a-z]+\/$/.test(home)) return;
+  var uni = home.slice(1, -1);
+  var NAMES = { aston: "Aston", bristol: "Bristol", edinburgh: "Edinburgh", kcl: "King's", manchester: "Manchester",
+    nottingham: "Nottingham", qmul: "Queen Mary", ucl: "UCL", warwick: "Warwick" };
+  var IG = { aston: "astonwhatson", bristol: "bristolwhatson", edinburgh: "edinburghwhatson", manchester: "uomwhatson",
+    nottingham: "nottswhatson", warwick: "warwickwhatson" };
+  if (!NAMES[uni]) return;
+  var head = document.querySelector(".site-head");
+  if (head) {
+    var links = head.querySelectorAll("a");
+    for (var i = 0; i < links.length; i++) {
+      var h = links[i].getAttribute("href");
+      if (h === "./" || h === "/") links[i].setAttribute("href", home);
+      else if (h === "nights" || h === "/nights") links[i].parentNode.removeChild(links[i]);
+    }
+    var sub = head.querySelector(".brand-sub");
+    if (sub) sub.textContent = NAMES[uni] + " society events";
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    var a = document.querySelectorAll('footer a[href="https://www.instagram.com/uobwhatson/"]');
+    for (var j = 0; j < a.length; j++) {
+      if (IG[uni]) a[j].setAttribute("href", "https://www.instagram.com/" + IG[uni] + "/");
+    }
+  });
+})();
+</script>
 <main class="wrap">
   <article class="prose">
     <h1>That page isn&rsquo;t here.</h1>
@@ -40,6 +72,15 @@
     <p><a href="/">See what&rsquo;s on this week</a></p>
   </article>
 </main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p><strong>whatson</strong> is an unofficial student project. It is not run by any university or students&rsquo; union.</p>
+    <nav aria-label="Footer">
+      <a href="/about.html">About</a>
+      <a href="/privacy.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
 <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(function () {});</script>
 <script data-goatcounter="https://uobwhatson.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

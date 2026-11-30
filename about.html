@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="styles.css?v=11">
 <title>About – whatson</title>
 <meta name="description" content="What whatson is, how it started at the University of Birmingham, and how societies can fix or remove a listing.">
 </head>
@@ -34,6 +34,38 @@
     </nav>
   </div>
 </header>
+<script>
+// Shared pages follow the student's university (30 Nov 2026): Events, logo and Instagram go to the listing page
+// they last viewed (localStorage "uwo-home", saved by app.js); "Student nights" shows for Birmingham only.
+(function () {
+  var home = null;
+  try { home = localStorage.getItem("uwo-home"); } catch (e) {}
+  if (!home || !/^\/[a-z]+\/$/.test(home)) return;
+  var uni = home.slice(1, -1);
+  var NAMES = { aston: "Aston", bristol: "Bristol", edinburgh: "Edinburgh", kcl: "King's", manchester: "Manchester",
+    nottingham: "Nottingham", qmul: "Queen Mary", ucl: "UCL", warwick: "Warwick" };
+  var IG = { aston: "astonwhatson", bristol: "bristolwhatson", edinburgh: "edinburghwhatson", manchester: "uomwhatson",
+    nottingham: "nottswhatson", warwick: "warwickwhatson" };
+  if (!NAMES[uni]) return;
+  var head = document.querySelector(".site-head");
+  if (head) {
+    var links = head.querySelectorAll("a");
+    for (var i = 0; i < links.length; i++) {
+      var h = links[i].getAttribute("href");
+      if (h === "./" || h === "/") links[i].setAttribute("href", home);
+      else if (h === "nights" || h === "/nights") links[i].parentNode.removeChild(links[i]);
+    }
+    var sub = head.querySelector(".brand-sub");
+    if (sub) sub.textContent = NAMES[uni] + " society events";
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    var a = document.querySelectorAll('footer a[href="https://www.instagram.com/uobwhatson/"]');
+    for (var j = 0; j < a.length; j++) {
+      if (IG[uni]) a[j].setAttribute("href", "https://www.instagram.com/" + IG[uni] + "/");
+    }
+  });
+})();
+</script>
 <main class="wrap">
   <article class="prose">
     <h1>About whatson</h1>
@@ -69,8 +101,9 @@
       <p><strong>Contact:</strong> message the account for your university on Instagram: <a href="https://www.instagram.com/uobwhatson/" target="_blank" rel="noopener">@uobwhatson</a> (Birmingham), <a href="https://www.instagram.com/astonwhatson/" target="_blank" rel="noopener">@astonwhatson</a> (Aston), <a href="https://www.instagram.com/bristolwhatson/" target="_blank" rel="noopener">@bristolwhatson</a> (Bristol), <a href="https://www.instagram.com/edinburghwhatson/" target="_blank" rel="noopener">@edinburghwhatson</a> (Edinburgh), <a href="https://www.instagram.com/kclwhatson/" target="_blank" rel="noopener">@kclwhatson</a> (King&rsquo;s), <a href="https://www.instagram.com/uomwhatson/" target="_blank" rel="noopener">@uomwhatson</a> (Manchester), <a href="https://www.instagram.com/nottswhatson/" target="_blank" rel="noopener">@nottswhatson</a> (Nottingham), <a href="https://www.instagram.com/qmulwhatson/" target="_blank" rel="noopener">@qmulwhatson</a> (Queen Mary), <a href="https://www.instagram.com/uclwhatson/" target="_blank" rel="noopener">@uclwhatson</a> (UCL) or <a href="https://www.instagram.com/warwickwhatson/" target="_blank" rel="noopener">@warwickwhatson</a> (Warwick).</p>
     </div>
 
-    <h2>Privacy</h2>
-    <p>whatson has no accounts, no adverts and no cookies. Visits are counted anonymously with GoatCounter, which records the page, the site you came from and your screen size, and stores nothing that identifies you. The only things saved on your device are your filter preferences, the university you last looked at (so the installed app opens on it), whether you closed the &ldquo;add to home screen&rdquo; tip, and a copy of the pages so they still open offline. The pages load their fonts from Google Fonts, which means Google receives your IP address when a page loads.</p>
+    <h2 id="privacy">Privacy</h2>
+    <p>whatson has no accounts, no adverts and no cookies. Visits are counted anonymously with GoatCounter, which records the page, the site you came from and your screen size, and stores nothing that identifies you. The only things saved on your device are your saved events, your filter preferences, the university you last looked at (so the installed app opens on it), whether you closed the &ldquo;add to home screen&rdquo; tip, and a copy of the pages so they still open offline. <strong>Saved events stay on your device only</strong>; we just count, anonymously, how often each event is saved. The pages load their fonts from Google Fonts, which means Google receives your IP address when a page loads.</p>
+    <p>Read the full <a href="privacy.html">privacy notice</a>.</p>
 
     <h2>Who runs this</h2>
     <p>whatson is run by students in their own time. It started at the University of Birmingham and is not affiliated with, or endorsed by, any university or students&rsquo; union, including the University of Birmingham, the Guild of Students, Aston University, Aston Students&rsquo; Union, the University of Bristol, Bristol SU, the University of Edinburgh, the Edinburgh University Students&rsquo; Association (EUSA), King&rsquo;s College London, KCLSU, the University of Manchester, the University of Manchester Students&rsquo; Union, the University of Nottingham, the University of Nottingham Students&rsquo; Union, Queen Mary University of London, QMSU, University College London, Students&rsquo; Union UCL, the University of Warwick or Warwick SU.</p>
@@ -81,6 +114,7 @@
     <p><strong>whatson</strong> is an unofficial student project. It is not run by any university or students&rsquo; union. Details come from each society&rsquo;s public posts, so check with the society before you travel.</p>
     <nav aria-label="Footer">
       <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
       <a href="about.html#societies">Fix or remove a listing</a>
       <a href="https://www.instagram.com/uobwhatson/" target="_blank" rel="noopener">Instagram</a>
     </nav>
