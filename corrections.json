@@ -494,6 +494,32 @@
         "l": "The Bristol Pear, Selly Oak"
       },
       "note": "DM from @uobf1.society, 28 Nov 2026"
+    },
+    {
+      "handle": "isa_uob",
+      "date": "2026-12-02",
+      "match": "Hampers",
+      "action": "add",
+      "set": {
+        "t": "14:30-18:00",
+        "s": "International Students' Association",
+        "e": "Winter Hampers drop-off: gifts and essentials for elderly residents in Selly Oak (with UoB Action Against Homelessness, Amnesty and Women of Colour)",
+        "l": "Guild Council Chambers, Guild of Students"
+      },
+      "note": "DM from @isa_uob; missed by the weekly scrape (added 30 Nov 2026)"
+    },
+    {
+      "handle": "isa_uob",
+      "date": "2026-12-09",
+      "match": "Hampers",
+      "action": "add",
+      "set": {
+        "t": "14:30-18:00",
+        "s": "International Students' Association",
+        "e": "Winter Hampers drop-off: gifts and essentials for elderly residents in Selly Oak (with UoB Action Against Homelessness, Amnesty and Women of Colour)",
+        "l": "University House G04"
+      },
+      "note": "DM from @isa_uob; missed by the weekly scrape (added 30 Nov 2026)"
     }
   ],
   "never_list": []
