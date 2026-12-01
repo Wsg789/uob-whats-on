@@ -104,6 +104,123 @@
         "l": "R0.21"
       },
       "note": "DM from @warwick__livies, 29 Nov 2026 (replaces the bauble decorating listing)"
+    },
+    {
+      "handle": "warwicktradingsoc",
+      "date": "2026-12-01",
+      "match": "Careers Panel",
+      "action": "add",
+      "set": {
+        "t": "13:00-14:00",
+        "s": "Warwick Trading Society",
+        "e": "Careers Panel: Springs, Summers and Returns",
+        "l": "OC0.02"
+      },
+      "note": "Posted 29 Nov-1 Dec after the weekend scan; added 1 Dec 2026 after a DM from @saul.anderson_"
+    },
+    {
+      "handle": "wfsocieties",
+      "date": "2026-12-01",
+      "match": "Spotlight",
+      "action": "add",
+      "set": {
+        "t": "15:00-16:00",
+        "s": "Warwick Finance Societies",
+        "e": "Investment Banking Industry Spotlight 2: Real Estate & Retail (free)",
+        "l": "FAB0.03"
+      },
+      "note": "Posted 29 Nov-1 Dec after the weekend scan; added 1 Dec 2026 after a DM from @saul.anderson_"
+    },
+    {
+      "handle": "wfsocieties",
+      "date": "2026-12-01",
+      "match": "Market Discussions",
+      "action": "add",
+      "set": {
+        "t": "16:00-17:00",
+        "s": "Warwick Finance Societies",
+        "e": "Market Discussions (free)",
+        "l": "OC0.02"
+      },
+      "note": "Posted 29 Nov-1 Dec after the weekend scan; added 1 Dec 2026 after a DM from @saul.anderson_"
+    },
+    {
+      "handle": "warwicktradingsoc",
+      "date": "2026-12-02",
+      "match": "Bar crawl",
+      "action": "add",
+      "set": {
+        "t": "19:00 (onwards)",
+        "s": "Warwick Trading Society",
+        "e": "Bar crawl (with Wealth Management Society)",
+        "l": "Starting at Tbar"
+      },
+      "note": "Posted 29 Nov-1 Dec after the weekend scan; added 1 Dec 2026 after a DM from @saul.anderson_"
+    },
+    {
+      "handle": "wfsocieties",
+      "date": "2026-12-03",
+      "match": "LinkedIn",
+      "action": "add",
+      "set": {
+        "t": "10:00-15:50",
+        "s": "Warwick Finance Societies",
+        "e": "LinkedIn Photoshoot (book a slot via bio)",
+        "l": "FAB stairs"
+      },
+      "note": "Posted 29 Nov-1 Dec after the weekend scan; added 1 Dec 2026 after a DM from @saul.anderson_"
+    },
+    {
+      "handle": "warwicktradingsoc",
+      "date": "2026-12-03",
+      "match": "Poker",
+      "action": "add",
+      "set": {
+        "t": "13:00-14:00",
+        "s": "Warwick Trading Society",
+        "e": "Poker Theory: The Maths of Poker",
+        "l": "R0.03"
+      },
+      "note": "Posted 29 Nov-1 Dec after the weekend scan; added 1 Dec 2026 after a DM from @saul.anderson_"
+    },
+    {
+      "handle": "wfsocieties",
+      "date": "2026-12-03",
+      "match": "Quant",
+      "action": "add",
+      "set": {
+        "t": "16:00-17:00",
+        "s": "Warwick Finance Societies",
+        "e": "Quant Trading Simulation (bring a laptop)",
+        "l": "S0.19"
+      },
+      "note": "Posted 29 Nov-1 Dec after the weekend scan; added 1 Dec 2026 after a DM from @saul.anderson_"
+    },
+    {
+      "handle": "warwicktradingsoc",
+      "date": "2026-12-03",
+      "match": "Bond Syndicate",
+      "action": "add",
+      "set": {
+        "t": "16:00-17:00",
+        "s": "Warwick Trading Society",
+        "e": "Speaker Session: Inside the Bond Syndicate Desk (Standard Chartered)",
+        "l": "S0.11"
+      },
+      "note": "Posted 29 Nov-1 Dec after the weekend scan; added 1 Dec 2026 after a DM from @saul.anderson_"
+    },
+    {
+      "handle": "wfsocieties",
+      "date": "2026-12-04",
+      "match": "pub golf",
+      "action": "add",
+      "set": {
+        "t": "19:00",
+        "s": "Warwick Finance Societies",
+        "e": "Women in Finance Christmas jumper pub golf",
+        "l": "Meet at T-Bar"
+      },
+      "note": "Posted 29 Nov-1 Dec after the weekend scan; added 1 Dec 2026 after a DM from @saul.anderson_"
     }
   ],
   "never_list": []
