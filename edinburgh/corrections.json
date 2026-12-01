@@ -1,5 +1,45 @@
 {
   "note": "Fixes Edinburgh societies have asked for. Same format as the root corrections.json.",
-  "corrections": [],
+  "corrections": [
+    {
+      "handle": "uoesocietea",
+      "date": "2026-12-02",
+      "match": "tea meeting",
+      "action": "add",
+      "set": {
+        "t": "17:30-19:00",
+        "s": "SocieTEA",
+        "e": "Weekly tea meeting",
+        "l": "Chaplaincy Meeting Room 2"
+      },
+      "note": "DM from @uoesocietea, 1 Dec 2026"
+    },
+    {
+      "handle": "uoesocietea",
+      "date": "2026-12-09",
+      "match": "tea meeting",
+      "action": "add",
+      "set": {
+        "t": "17:30-19:00",
+        "s": "SocieTEA",
+        "e": "Weekly tea meeting",
+        "l": "Chaplaincy Meeting Room 2"
+      },
+      "note": "DM from @uoesocietea, 1 Dec 2026"
+    },
+    {
+      "handle": "uoesocietea",
+      "date": "2026-12-16",
+      "match": "tea meeting",
+      "action": "add",
+      "set": {
+        "t": "17:30-19:00",
+        "s": "SocieTEA",
+        "e": "Weekly tea meeting",
+        "l": "Chaplaincy Meeting Room 2"
+      },
+      "note": "DM from @uoesocietea, 1 Dec 2026"
+    }
+  ],
   "never_list": []
 }

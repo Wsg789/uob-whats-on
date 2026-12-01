@@ -1,5 +1,19 @@
 {
   "note": "Fixes Aston societies have asked for. Same format as the root corrections.json.",
-  "corrections": [],
+  "corrections": [
+    {
+      "handle": "createncosy",
+      "date": "2026-12-02",
+      "match": "Showdown",
+      "action": "add",
+      "set": {
+        "t": "16:00",
+        "s": "Create ‘n' Cosy Society",
+        "e": "Games Night Showdown with Friends of MSF (tickets £2 on the SU website, proceeds to MSF, open to non-members)",
+        "l": "MB158"
+      },
+      "note": "DM from @createncosy, 1 Dec 2026"
+    }
+  ],
   "never_list": []
 }

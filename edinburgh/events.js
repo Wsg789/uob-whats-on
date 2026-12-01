@@ -34,6 +34,7 @@ const EVENTS = [
 {"d":"2026-12-02","t":"12:00-14:00","s":"PrideSoc - The Edinburgh University LGBTQ+ Society","e":"Trans+ Study Cafe","l":"The Colony Gourmet, 58 Home St, Edinburgh EH3 9NA","h":"pride.soc"},
 {"d":"2026-12-02","t":"13:00-15:00","s":"Geoscience Society","e":"Study session","l":"Murchison House on kings, room G.34","h":"edinburghgeossoc"},
 {"d":"2026-12-02","t":"17:00-20:00","s":"CompSoc - Technology Society","e":"JetBrains Tech Quiz 2026 (teams up to 4, registration required)","l":"Appleton Tower, Lecture Theatre 5","h":"comp_soc"},
+{"d":"2026-12-02","t":"17:30-19:00","s":"SocieTEA","e":"Weekly tea meeting","l":"Chaplaincy Meeting Room 2","h":"uoesocietea"},
 {"d":"2026-12-02","t":"18:00","s":"Scandinavian Society","e":"Julfika festive fika with waffles and glögg (ticketed)","l":"Söderberg The Meadows","h":"euscandisoc"},
 {"d":"2026-12-02","t":"18:00","s":"Jewish Society","e":"Jewish Film Club: Crimes and Misdemeanors, intro by Dr Adam Budd (sign-up required)","l":"Not specified","h":"edinburgh_jsoc"},
 {"d":"2026-12-02","t":"19:00","s":"Sustainable Development Association","e":"Big Sustainable Christmas Quiz (£2 entry)","l":"Greenmantle Bar","h":"edunisda"},
@@ -61,8 +62,10 @@ const EVENTS = [
 {"d":"2026-12-07","t":"19:30","s":"Footlights","e":"UGC Office Christmas Party fundraiser for Urinetown (ticketed)","l":"Frankenstein, Edinburgh","h":"eufootlights"},
 {"d":"2026-12-08","t":"19:00","s":"Piano Society","e":"Semester 1 piano recital (free for members, ticketed for non-members)","l":"Reid Concert Hall, Bristo Square, EH8 9AL","h":"eu.pianosociety"},
 {"d":"2026-12-08","t":"19:30-22:00","s":"FreshAir Radio","e":"FreshAir Radio Christmas party","l":"West Nic Records","h":"freshairradio"},
+{"d":"2026-12-09","t":"17:30-19:00","s":"SocieTEA","e":"Weekly tea meeting","l":"Chaplaincy Meeting Room 2","h":"uoesocietea"},
 {"d":"2026-12-10","t":"17:00-19:00","s":"Obstetrics & Gynaecology Society","e":"Speculum and bimanual examination workshop (sign-up required)","l":"Chancellors Building, Clinical Skills","h":"euogs"},
 {"d":"2026-12-12","t":"10:00-14:00","s":"Asian Medical Students' Association","e":"Year 6 Mock OSCEs (volunteer examiners FY1+ wanted, registration required)","l":"TBC","h":"amsa.edinburgh"},
-{"d":"2026-12-15","t":"18:00","s":"GEAS: The Roleplaying Society","e":"Yuletide Fantasy Ball with Board Gaming, HEMA and TCG societies (ticketed, £45; sales closed 29 Nov)","l":"Teviot Debate Hall","h":"geasedinburgh"}
+{"d":"2026-12-15","t":"18:00","s":"GEAS: The Roleplaying Society","e":"Yuletide Fantasy Ball with Board Gaming, HEMA and TCG societies (ticketed, £45; sales closed 29 Nov)","l":"Teviot Debate Hall","h":"geasedinburgh"},
+{"d":"2026-12-16","t":"17:30-19:00","s":"SocieTEA","e":"Weekly tea meeting","l":"Chaplaincy Meeting Room 2","h":"uoesocietea"}
 ];
 const META = {"from":"2026-11-30","updated":"30 November 2026","window":"23 – 29 November 2026","uni":"University of Edinburgh","groups":357,"accounts":357,"posts":235};

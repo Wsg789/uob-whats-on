@@ -7,6 +7,7 @@ const EVENTS = [
 {"d": "2026-12-02", "t": "15:00 (meet; ice skating 16:00)", "s": "Punjabi Society", "e": "PSoc winter social: ice skating & German Christmas Market (ticketed)", "l": "Meet at SU", "h": "astonpunjabi"},
 {"d": "2026-12-02", "t": "15:00-16:00", "s": "Pharmacy Association Society", "e": "Ice skating (sign up via SU website by 24 Nov)", "l": "Ice Skate Birmingham, Centenary Sq, Broad St", "h": "aston_pharmsoc"},
 {"d": "2026-12-02", "t": "15:30-17:30", "s": "Islamic Society", "e": "Sisters phone charm making (sisters only)", "l": "MB304", "h": "astonisoc"},
+{"d": "2026-12-02", "t": "16:00", "s": "Create ‘n' Cosy Society", "e": "Games Night Showdown with Friends of MSF (tickets £2 on the SU website, proceeds to MSF, open to non-members)", "l": "MB158", "h": "createncosy"},
 {"d": "2026-12-02", "t": "16:30-18:30", "s": "Pakistani Society", "e": "Girls' Dholki Night (girls only)", "l": "SU Rooms 4&5", "h": "astonpaksociety"},
 {"d": "2026-12-02", "t": "17:00-18:00", "s": "Filipino Society", "e": "Inter-uni ice skating with 7 other Filipino societies (£11 members, £12.50 non-members; pay by 25 Nov)", "l": "Centenary Sq, Broad St, Birmingham B1 2ND", "h": "astonfilsoc"},
 {"d": "2026-12-02", "t": "19:30 (till close)", "s": "DJ Society (ADJ)", "e": "Open Deck Night with BCU Live Sound Society", "l": "The Eagle and Ball", "h": "astondjsociety"},
