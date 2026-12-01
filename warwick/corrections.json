@@ -221,6 +221,304 @@
         "l": "Meet at T-Bar"
       },
       "note": "Posted 29 Nov-1 Dec after the weekend scan; added 1 Dec 2026 after a DM from @saul.anderson_"
+    },
+    {
+      "handle": "wgdsoc",
+      "date": "2026-12-01",
+      "match": "workshop",
+      "action": "add",
+      "set": {
+        "t": "15:00-18:00",
+        "s": "Warwick Game Design",
+        "e": "Open workshop + by-elections (Media Officer)",
+        "l": "R2.41"
+      },
+      "note": "Verified from the society's own post, 1 Dec 2026 (missed by the weekly scrape: posted 29 Nov, after the weekend scan)"
+    },
+    {
+      "handle": "warwicklegaltechsociety",
+      "date": "2026-12-01",
+      "match": "Watson",
+      "action": "add",
+      "set": {
+        "t": "16:00-17:00",
+        "s": "Warwick Legal Tech Society",
+        "e": "Assessment workshop: how to ace SJTs and Watson Glaser tests",
+        "l": "S1.39 (Social Sciences)"
+      },
+      "note": "Verified from the society's own post, 1 Dec 2026 (missed by the weekly scrape: posted 29 Nov, after the weekend scan)"
+    },
+    {
+      "handle": "warwicksalsa",
+      "date": "2026-12-01",
+      "match": "Welfare",
+      "action": "add",
+      "set": {
+        "t": "16:00-17:00",
+        "s": "Warwick Salsa",
+        "e": "Welfare check-in with the welfare officer",
+        "l": "The Nook"
+      },
+      "note": "Verified from the society's own post, 1 Dec 2026 (missed by the weekly scrape: details only on the 29 Nov schedule slides)"
+    },
+    {
+      "handle": "warwick.isoc",
+      "date": "2026-12-01",
+      "match": "Journey",
+      "action": "add",
+      "set": {
+        "t": "17:00",
+        "s": "Islamic",
+        "e": "My Journey to Islam, episode 3: Abdullah Al Andalusi",
+        "l": "L4"
+      },
+      "note": "Verified from the society's own post, 1 Dec 2026 (missed by the weekly scrape: posted 29 Nov, after the weekend scan)"
+    },
+    {
+      "handle": "93clubwarwick",
+      "date": "2026-12-01",
+      "match": "cupcake",
+      "action": "add",
+      "set": {
+        "t": "17:00",
+        "s": "93% Club Warwick",
+        "e": "Festive cupcake and gingerbread decorating social",
+        "l": "OC1.06"
+      },
+      "note": "Verified from the society's own post, 1 Dec 2026 (missed by the weekly scrape: posted 29 Nov, after the weekend scan)"
+    },
+    {
+      "handle": "warwickeppsociety",
+      "date": "2026-12-01",
+      "match": "Study",
+      "action": "add",
+      "set": {
+        "t": "18:00-21:00",
+        "s": "EPP Society",
+        "e": "Study drop-in session (free snacks)",
+        "l": "S0.08"
+      },
+      "note": "Verified from the society's own post, 1 Dec 2026 (missed by the weekly scrape: date only on the 25 Nov poster)"
+    },
+    {
+      "handle": "warwickastrosoc",
+      "date": "2026-12-01",
+      "match": "games",
+      "action": "add",
+      "set": {
+        "t": "18:00-22:00",
+        "s": "Astronomy Society",
+        "e": "Christmas games night",
+        "l": "S2.84"
+      },
+      "note": "Verified from the society's own post, 1 Dec 2026 (missed by the weekly scrape: posted 30 Nov, after the weekend scan)"
+    },
+    {
+      "handle": "warwickquizsoc",
+      "date": "2026-12-01",
+      "match": "Buzzer",
+      "action": "add",
+      "set": {
+        "t": "18:00-21:00",
+        "s": "Quiz Society",
+        "e": "Buzzer practice (social and competitive rooms)",
+        "l": "FAB1.08"
+      },
+      "note": "Verified from the society's own post, 1 Dec 2026 (missed by the weekly scrape: week 9 schedule posted 30 Nov)"
+    },
+    {
+      "handle": "warwickquizsoc",
+      "date": "2026-12-03",
+      "match": "Buzzer",
+      "action": "add",
+      "set": {
+        "t": "18:00-21:00",
+        "s": "Quiz Society",
+        "e": "Buzzer practice (social and competitive rooms)",
+        "l": "FAB1.08"
+      },
+      "note": "Verified from the society's own post, 1 Dec 2026 (missed by the weekly scrape: week 9 schedule posted 30 Nov)"
+    },
+    {
+      "handle": "warwickquizsoc",
+      "date": "2026-12-05",
+      "match": "drinking",
+      "action": "add",
+      "set": {
+        "t": "19:00 (onwards)",
+        "s": "Quiz Society",
+        "e": "QuizSoc drinking games (sober exec present; no need to drink)",
+        "l": "The Graduate"
+      },
+      "note": "Verified from the society's own post, 1 Dec 2026 (missed by the weekly scrape: week 9 schedule posted 30 Nov)"
+    },
+    {
+      "handle": "warwickfirstaid",
+      "date": "2026-12-01",
+      "match": "first aid",
+      "action": "add",
+      "set": {
+        "t": "18:00-19:00",
+        "s": "Warwick First Aid Society",
+        "e": "Weekly first aid session: choking, anaphylaxis and asthma (free snacks)",
+        "l": "A0.14 (Social Sciences Building)"
+      },
+      "note": "Verified from the society's own post, 1 Dec 2026 (missed by the weekly scrape: posted 30 Nov, after the weekend scan)"
+    },
+    {
+      "handle": "warwickyoga",
+      "date": "2026-12-01",
+      "match": "Vinyasa",
+      "action": "add",
+      "set": {
+        "t": "18:30-19:30",
+        "s": "Yoga",
+        "e": "Dynamic Vinyasa with Sofia (tickets via SU website)",
+        "l": "R1.04"
+      },
+      "note": "Verified from the society's own post, 1 Dec 2026 (missed by the weekly scrape: times only on the 27 Nov timetable image)"
+    },
+    {
+      "handle": "warwickyoga",
+      "date": "2026-12-02",
+      "match": "Pilates",
+      "action": "add",
+      "set": {
+        "t": "13:30-14:30",
+        "s": "Yoga",
+        "e": "Pilates with Amélie (tickets via SU website)",
+        "l": "R1.04"
+      },
+      "note": "Verified from the society's own post, 1 Dec 2026 (missed by the weekly scrape: times only on the 27 Nov timetable image)"
+    },
+    {
+      "handle": "warwick_film_tv_soc",
+      "date": "2026-12-01",
+      "match": "Perfect Blue",
+      "action": "add",
+      "set": {
+        "t": "19:00",
+        "s": "Film & Television Studies Society",
+        "e": "Colour-theme screening and discussion: Perfect Blue",
+        "l": "FAB0.21"
+      },
+      "note": "Verified from the society's own post, 1 Dec 2026 (missed by the weekly scrape: posted 29 Nov / 1 Dec, after the weekend scan)"
+    },
+    {
+      "handle": "warwickpublicspeaking",
+      "date": "2026-12-01",
+      "match": "Flair",
+      "action": "add",
+      "set": {
+        "t": "TBC",
+        "s": "Public Speaking Society",
+        "e": "Finding Flair workshop",
+        "l": "Not specified"
+      },
+      "note": "Verified from the society's own post, 1 Dec 2026 (missed by the weekly scrape: date only on the 26 Nov calendar image; no time or room given)"
+    },
+    {
+      "handle": "warwicktango",
+      "date": "2026-12-01",
+      "match": "tango",
+      "action": "add",
+      "set": {
+        "t": "19:00-20:30",
+        "s": "Warwick Argentine Tango Society",
+        "e": "Argentine tango class (all levels; first class free with free membership)",
+        "l": "Zeeman Building"
+      },
+      "note": "Verified from the society's own post, 1 Dec 2026 (missed by the weekly scrape: weekly classes from the schedule posts (last one 29 Nov))"
+    },
+    {
+      "handle": "warwicktango",
+      "date": "2026-12-03",
+      "match": "tango",
+      "action": "add",
+      "set": {
+        "t": "19:00-20:30",
+        "s": "Warwick Argentine Tango Society",
+        "e": "Argentine tango class with guest teacher Daniele Donzello (all levels)",
+        "l": "Zeeman Building"
+      },
+      "note": "Verified from the society's own post, 1 Dec 2026 (missed by the weekly scrape: posted 29 Nov, after the weekend scan)"
+    },
+    {
+      "handle": "warwicknorthernsociety",
+      "date": "2026-12-01",
+      "match": "T-Bar",
+      "action": "add",
+      "set": {
+        "t": "19:00",
+        "s": "Northern Society",
+        "e": "T-Bar Tuesday (pints and pool)",
+        "l": "T-Bar"
+      },
+      "note": "Verified from the society's own post, 1 Dec 2026 (missed by the weekly scrape: posted 30 Nov, after the weekend scan)"
+    },
+    {
+      "handle": "singsocwarwick",
+      "date": "2026-12-01",
+      "match": "karaoke",
+      "action": "add",
+      "set": {
+        "t": "19:00-20:00",
+        "s": "SingSoc",
+        "e": "Christmas karaoke (all abilities)",
+        "l": "FAB6.02"
+      },
+      "note": "Verified from the society's own post, 1 Dec 2026 (missed by the weekly scrape: posted 30 Nov, after the weekend scan)"
+    },
+    {
+      "handle": "warwickclimbing",
+      "date": "2026-12-01",
+      "match": "charity circle",
+      "action": "add",
+      "set": {
+        "t": "19:30",
+        "s": "Warwick Climbing",
+        "e": "Christmas charity circle (bring something to auction)",
+        "l": "Kelsey's, Leamington"
+      },
+      "note": "Verified from the society's own post, 1 Dec 2026 (missed by the weekly scrape: sports club, not on our society list)"
+    },
+    {
+      "handle": "warwick.ukraine",
+      "date": "2026-12-01",
+      "match": "Rave",
+      "action": "add",
+      "set": {
+        "t": "23:00 (doors; last entry 00:00)",
+        "s": "Warwick Ukrainian Society",
+        "e": "Rave & Raise 4Ukraine for Hospitallers Ukraine aid (tickets in bio)",
+        "l": "Elev8 (Altoria), Leamington"
+      },
+      "note": "Verified from the society's own post, 1 Dec 2026 (missed by the weekly scrape: only in the 20 Nov calendar, before our 7-day window)"
+    },
+    {
+      "handle": "warwickuniversitydramasociety",
+      "date": "2026-12-01",
+      "match": "Jumper",
+      "action": "add",
+      "set": {
+        "t": "All day",
+        "s": "Warwick University Drama Society (WUDS)",
+        "e": "Christmas Jumper Day (12 Days of Charity for Emmaus)",
+        "l": "Not specified"
+      },
+      "note": "Verified from the society's own post, 1 Dec 2026 (missed by the weekly scrape: schedule only on the 25 Nov poster)"
+    },
+    {
+      "handle": "warwickcpf",
+      "date": "2026-12-01",
+      "match": "Farron",
+      "action": "replace",
+      "set": {
+        "t": "19:00 (arrive from 18:30)",
+        "e": "Speaker event: Tim Farron on Christians in politics (no sign-up needed)",
+        "l": "S0.21 (Tim Farron joins by Zoom)"
+      },
+      "note": "Location from the society's poster (S0.21; speaker joins by Zoom), 1 Dec 2026"
     }
   ],
   "never_list": []
