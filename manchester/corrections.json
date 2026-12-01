@@ -13,6 +13,19 @@
         "l": "Club Academy"
       },
       "note": "DM from @manchesterjsoc, 29 Nov 2026"
+    },
+    {
+      "handle": "themumc",
+      "date": "2026-12-05",
+      "match": "Christmas Dinner",
+      "action": "replace",
+      "set": {
+        "t": "19:00",
+        "s": "Mountaineering-Climbing",
+        "e": "Annual Christmas Dinner (members only, ticketed)",
+        "l": "Red Lion"
+      },
+      "note": "DM from @themumc, 1 Dec 2026: MUMC membership required"
     }
   ],
   "never_list": []

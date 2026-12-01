@@ -520,6 +520,58 @@
         "l": "University House G04"
       },
       "note": "DM from @isa_uob; missed by the weekly scrape (added 30 Nov 2026)"
+    },
+    {
+      "handle": "filmsocbham",
+      "date": "2026-12-01",
+      "match": "Nativity",
+      "action": "add",
+      "set": {
+        "t": "17:00",
+        "s": "Filmsoc",
+        "e": "Film screening: Nativity! (with Kinvig Society)",
+        "l": "Arts LR3"
+      },
+      "note": "DM from @filmsocbham (This week poster), 1 Dec 2026"
+    },
+    {
+      "handle": "filmsocbham",
+      "date": "2026-12-02",
+      "match": "Die Hard",
+      "action": "add",
+      "set": {
+        "t": "18:00",
+        "s": "Filmsoc",
+        "e": "Film screening: Die Hard + Home Alone",
+        "l": "Spoilers"
+      },
+      "note": "DM from @filmsocbham (This week poster), 1 Dec 2026"
+    },
+    {
+      "handle": "filmsocbham",
+      "date": "2026-12-03",
+      "match": "Sleepless",
+      "action": "add",
+      "set": {
+        "t": "19:00",
+        "s": "Filmsoc",
+        "e": "Film screening: Sleepless in Seattle (with Burn FM)",
+        "l": "University House 206"
+      },
+      "note": "DM from @filmsocbham (This week poster), 1 Dec 2026"
+    },
+    {
+      "handle": "filmsocbham",
+      "date": "2026-12-04",
+      "match": "Apartment",
+      "action": "add",
+      "set": {
+        "t": "19:00",
+        "s": "Filmsoc",
+        "e": "Film screening: The Apartment",
+        "l": "Murray UG09"
+      },
+      "note": "DM from @filmsocbham (This week poster), 1 Dec 2026"
     }
   ],
   "never_list": []
