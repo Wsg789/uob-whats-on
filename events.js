@@ -55,6 +55,7 @@ const EVENTS = [
 {"d": "2026-12-03", "t": "15:00-17:00", "s": "Enactus", "e": "Festive Dragon's Den social with Business Society (bring your business ideas)", "l": "Rosa Parks Room, Guild of Students", "h": "enactus.birmingham"},
 {"d": "2026-12-03", "t": "16:00-18:00", "s": "Kickboxing Society", "e": "Kickboxing session", "l": "Guild Underground", "h": "uobkickboxingofficial"},
 {"d": "2026-12-03", "t": "18:00", "s": "Linguist", "e": "Winter Edition launch party with free pizza, then afterparty at Joe's Wetherspoons (ticketed)", "l": "Guild Underground", "h": "uob.the.linguist"},
+{"d": "2026-12-03", "t": "18:30", "s": "Islamic", "e": "Brothers’ Culture Night with Moroccan, North African, Uzbek and Palestine societies (fashion show, food, cultural games; sign up via link in bio)", "l": "Chaplaincy", "h": "ubisoc"},
 {"d": "2026-12-03", "t": "19:00", "s": "Dental Society (BUDSS)", "e": "Annual winter quiz (ticketed)", "l": "The Soak, Selly Oak", "h": "budsstagram"},
 {"d": "2026-12-03", "t": "19:00", "s": "EU Affairs", "e": "Christmas dinner", "l": "Toby Carvery Kings Norton, B30 3JX", "h": "euaffairsuob"},
 {"d": "2026-12-03", "t": "19:00", "s": "Filmsoc", "e": "Film screening: Sleepless in Seattle (with Burn FM)", "l": "University House 206", "h": "filmsocbham"},

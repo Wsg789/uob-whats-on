@@ -572,6 +572,19 @@
         "l": "Murray UG09"
       },
       "note": "DM from @filmsocbham (This week poster), 1 Dec 2026"
+    },
+    {
+      "handle": "ubisoc",
+      "date": "2026-12-03",
+      "match": "Culture",
+      "action": "add",
+      "set": {
+        "t": "18:30",
+        "s": "Islamic",
+        "e": "Brothers’ Culture Night with Moroccan, North African, Uzbek and Palestine societies (fashion show, food, cultural games; sign up via link in bio)",
+        "l": "Chaplaincy"
+      },
+      "note": "DM from @ubisoc, 1 Dec 2026"
     }
   ],
   "never_list": []
