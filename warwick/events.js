@@ -150,6 +150,7 @@ const EVENTS = [
 {"d": "2026-12-05", "t": "TBC", "s": "European Society", "e": "House party (with Nordic Society and German Speaking Society)", "l": "Not specified", "h": "warwickeurosoc"},
 {"d": "2026-12-06", "t": "10:00-22:00", "s": "Tabletop Games and Roleplaying Society", "e": "Tabletop Weekend", "l": "B2.02, B2.03, B2.04 & B2.04", "h": "warwicktabletop"},
 {"d": "2026-12-06", "t": "11:00", "s": "Warwick Vocaloid Society", "e": "Ice skating", "l": "Meet at Piazza", "h": "warwick_vocaloid"},
+{"d": "2026-12-06", "t": "14:00-17:00", "s": "Plant-Based Universities Warwick", "e": "Christmas baking and crafts social (tickets £2.50)", "l": "The Oaks, Westwood Way", "h": "plantbaseduniswarwick"},
 {"d": "2026-12-06", "t": "15:00-18:00", "s": "Computing", "e": "Linux and Digital Forensics workshop", "l": "CS1.04", "h": "warwickcompsoc"},
 {"d": "2026-12-06", "t": "18:00", "s": "Pantomime", "e": "Alice in Wonderland panto (ticketed)", "l": "milburn house g55", "h": "warwickpantosoc"},
 {"d": "2026-12-06", "t": "TBC", "s": "Philosophy and Politics Society", "e": "Welfare drop-in", "l": "Curiosity", "h": "warwickphilpolsoc"},

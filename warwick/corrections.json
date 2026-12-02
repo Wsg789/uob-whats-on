@@ -519,6 +519,19 @@
         "l": "S0.21 (Tim Farron joins by Zoom)"
       },
       "note": "Location from the society's poster (S0.21; speaker joins by Zoom), 1 Dec 2026"
+    },
+    {
+      "handle": "plantbaseduniswarwick",
+      "date": "2026-12-06",
+      "match": "baking",
+      "action": "add",
+      "set": {
+        "t": "14:00-17:00",
+        "s": "Plant-Based Universities Warwick",
+        "e": "Christmas baking and crafts social (tickets £2.50)",
+        "l": "The Oaks, Westwood Way"
+      },
+      "note": "DM from @plantbaseduniswarwick, 2 Dec 2026 (PBU Week 9 agenda post DgVPmbZIC-X)"
     }
   ],
   "never_list": []
