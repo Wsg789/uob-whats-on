@@ -26,6 +26,58 @@
         "l": "The Three Wheatsheaves, Derby Rd, Lenton, Nottingham NG7 2GQ"
       },
       "note": "From the society's own post (vision board, 5-7pm, £10 bar minimum), sent by the owner 28 Nov 2026"
+    },
+    {
+      "handle": "nottsmun",
+      "date": "2026-12-08",
+      "match": "Model UN",
+      "action": "add",
+      "set": {
+        "t": "18:30",
+        "s": "United Nations Society",
+        "e": "Model UN weekly session",
+        "l": "LASS"
+      },
+      "note": "DM from @nottsmun, 3 Dec 2026 (meets every Tuesday 18:30 in LASS)"
+    },
+    {
+      "handle": "musicality.uon",
+      "date": "2026-12-11",
+      "match": "Showcase",
+      "action": "add",
+      "set": {
+        "t": "19:30",
+        "s": "Musicality",
+        "e": "Winter Showcase: A Moment in Time",
+        "l": "The Great Hall, Trent Building"
+      },
+      "note": "DM from @musicality.uon, 3 Dec 2026 (keep in next week's listings; adds only if missing)"
+    },
+    {
+      "handle": "musicality.uon",
+      "date": "2026-12-12",
+      "match": "Showcase",
+      "action": "add",
+      "set": {
+        "t": "14:30",
+        "s": "Musicality",
+        "e": "Winter Showcase: A Moment in Time (matinee)",
+        "l": "The Great Hall, Trent Building"
+      },
+      "note": "DM from @musicality.uon, 3 Dec 2026 (keep in next week's listings; adds only if missing)"
+    },
+    {
+      "handle": "musicality.uon",
+      "date": "2026-12-12",
+      "match": "Showcase",
+      "action": "add",
+      "set": {
+        "t": "19:30",
+        "s": "Musicality",
+        "e": "Winter Showcase: A Moment in Time",
+        "l": "The Great Hall, Trent Building"
+      },
+      "note": "DM from @musicality.uon, 3 Dec 2026 (keep in next week's listings; adds only if missing)"
     }
   ],
   "never_list": []

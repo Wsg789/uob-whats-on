@@ -80,6 +80,7 @@ const EVENTS = [
 {"d": "2026-12-08", "t": "18:00-19:30", "s": "Art Society (SB)", "e": "Christmas crafts (ticketed)", "l": "Lecture Block B06", "h": "sbartsoc"},
 {"d": "2026-12-08", "t": "18:00-23:00", "s": "Mallu Society", "e": "Thilakam boat party (UCL Malayali Society) (ticketed)", "l": "Westminster Pier", "h": "nottsmallusoc"},
 {"d": "2026-12-08", "t": "20:00", "s": "Christian Union", "e": "UONCU Christmas Carol Service", "l": "The Great Hall, Trent Building", "h": "uon_cu"},
+{"d": "2026-12-08", "t": "18:30", "s": "United Nations Society", "e": "Model UN weekly session", "l": "LASS", "h": "nottsmun"},
 {"d": "2026-12-08", "t": "TBC", "s": "NU Dance", "e": "NU Dance Xmas Ball", "l": "Campus Nottingham", "h": "nudance_"},
 {"d": "2026-12-08", "t": "TBC", "s": "NU Dance", "e": "Xmas Ball after party (ticketed)", "l": "Pepper Rocks Bar", "h": "nudance_"},
 {"d": "2026-12-09", "t": "13:30-15:00", "s": "Civil Engineering Society", "e": "Guest speaker: Insight to Consultancy and Mott MacDonald Bentley", "l": "Pope A22", "h": "uoncivsoc"},
