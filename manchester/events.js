@@ -79,7 +79,7 @@ const EVENTS = [
 {"d": "2026-12-05", "t": "14:00", "s": "Welsh Society", "e": "Didsbury Dozen pub crawl (Nativity theme)", "l": "The Didsbury", "h": "uom_welshsociety"},
 {"d": "2026-12-05", "t": "15:00-16:00", "s": "Pole & Aerial Society", "e": "Skills Swap Pole Session (with Climbing Society)", "l": "Not specified", "h": "uompoleandaerialsociety"},
 {"d": "2026-12-05", "t": "19:00", "s": "Mountaineering-Climbing", "e": "Annual Christmas Dinner (members only, ticketed)", "l": "Red Lion", "h": "themumc"},
-{"d": "2026-12-05", "t": "TBC", "s": "Choir & Orchestra", "e": "CAOS Winter Concert (ticketed)", "l": "Not specified", "h": "caos.manchester"},
+{"d": "2026-12-05", "t": "20:00 (doors 19:30)", "s": "Choir & Orchestra", "e": "CAOS Winter Concert: choir and orchestra, music from The Muppets and The Nutcracker (tickets from £8)", "l": "Holy Name Church, 339 Oxford Road, Manchester M13 9PG", "h": "caos.manchester"},
 {"d": "2026-12-05", "t": "TBC", "s": "Musical Theatre Society", "e": "Sweeney Todd (musical, ticketed)", "l": "SU theatre", "h": "ummts"},
 {"d": "2026-12-06", "t": "13:00-15:00", "s": "Baseball and Softball", "e": "Sporticipate Softball", "l": "Sugden Sports Centre, Hall B", "h": "uommaelstrom"},
 {"d": "2026-12-06", "t": "16:00", "s": "Latin & Ballroom", "e": "Christmas Movie Night", "l": "Room B2, Students' Union, M13 9PR", "h": "mubls_"},

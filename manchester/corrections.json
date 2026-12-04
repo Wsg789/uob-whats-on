@@ -26,6 +26,19 @@
         "l": "Red Lion"
       },
       "note": "DM from @themumc, 1 Dec 2026: MUMC membership required"
+    },
+    {
+      "handle": "caos.manchester",
+      "date": "2026-12-05",
+      "match": "Winter Concert",
+      "action": "replace",
+      "set": {
+        "t": "20:00 (doors 19:30)",
+        "s": "Choir & Orchestra",
+        "e": "CAOS Winter Concert: choir and orchestra, music from The Muppets and The Nutcracker (tickets from £8)",
+        "l": "Holy Name Church, 339 Oxford Road, Manchester M13 9PG"
+      },
+      "note": "DM from @caos.manchester, 4 Dec 2026 (time and venue from their SU event page)"
     }
   ],
   "never_list": []
