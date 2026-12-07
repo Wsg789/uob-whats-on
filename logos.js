@@ -85,7 +85,6 @@ const SOCIETY_LOGOS = [
   {n: "Debating", h: "uobdebating", f: "logos/s/uobdebating.jpg"},
   {n: "Deeper Life", h: "", f: "logos/s/deeper-life.jpg"},
   {n: "Dental Society (BUDSS)", h: "budsstagram", f: "logos/s/budsstagram.png"},
-  {n: "Dialogue Club", h: "dialogueclubuob", f: "logos/s/dialogueclubuob.jpg"},
   {n: "DJ", h: "uob_dj", f: "logos/s/uob-dj.png"},
   {n: "Doctor Who", h: "uobdocsoc", f: "logos/s/uobdocsoc.jpg"},
   {n: "East African", h: "easocbham", f: "logos/s/easocbham.jpg"},
@@ -286,17 +285,13 @@ const SOCIETY_LOGOS = [
 ];
 const NIGHT_LOGOS = {
   "Circo": "logos/n/circo.png",
-  "Gosta Social": "logos/n/gosta-social.png",
   "Naughty Horse": "logos/n/naughty-horse.png",
-  "Desi Beatz Midlands": "logos/n/desi-beatz-midlands.png",
+  "Gosta Social": "logos/n/gosta-social.png",
   "Switch": "logos/n/switch.png",
   "Vodbull": "logos/n/vodbull.png",
   "ROSIES Birmingham x Students": "logos/n/rosies-birmingham-x-students.png",
   "Snobs X Students X Brum": "logos/n/snobs-x-students-x-brum.png",
-  "TRIP": "logos/n/trip.png",
-  "Chocolate Entertainment": "logos/n/chocolate-entertainment.png",
   "Empire Project Events": "logos/n/empire-project-events.png",
-  "Jawani Nights": "logos/n/jawani-nights.png",
   "The Goose": "logos/n/the-goose.png",
   "Guild of Students": "logos/n/guild-of-students.png",
   "Lab11": "logos/n/lab11.png"
