@@ -78,6 +78,58 @@
         "l": "The Great Hall, Trent Building"
       },
       "note": "DM from @musicality.uon, 3 Dec 2026 (keep in next week's listings; adds only if missing)"
+    },
+    {
+      "handle": "uonswingsoc",
+      "date": "2026-12-07",
+      "match": "movie",
+      "action": "replace",
+      "set": {
+        "t": "19:00-22:00",
+        "s": "Swing Dance Society",
+        "e": "Christmas movie night: The Muppet Christmas Carol",
+        "l": "Monica Partridge Building C10"
+      },
+      "note": "DM from @uonswingsoc, 6 Dec 2026"
+    },
+    {
+      "handle": "uonswingsoc",
+      "date": "2026-12-07",
+      "match": "movie",
+      "action": "add",
+      "set": {
+        "t": "19:00-22:00",
+        "s": "Swing Dance Society",
+        "e": "Christmas movie night: The Muppet Christmas Carol",
+        "l": "Monica Partridge Building C10"
+      },
+      "note": "DM from @uonswingsoc, 6 Dec 2026"
+    },
+    {
+      "handle": "uonswingsoc",
+      "date": "2026-12-10",
+      "match": "class",
+      "action": "replace",
+      "set": {
+        "t": "19:00-21:00",
+        "s": "Swing Dance Society",
+        "e": "Final class of term: Beginner Lindy Hop + Solo Jazz",
+        "l": "Monica Partridge Performing Arts Studio"
+      },
+      "note": "DM from @uonswingsoc, 6 Dec 2026"
+    },
+    {
+      "handle": "uonswingsoc",
+      "date": "2026-12-10",
+      "match": "class",
+      "action": "add",
+      "set": {
+        "t": "19:00-21:00",
+        "s": "Swing Dance Society",
+        "e": "Final class of term: Beginner Lindy Hop + Solo Jazz",
+        "l": "Monica Partridge Performing Arts Studio"
+      },
+      "note": "DM from @uonswingsoc, 6 Dec 2026"
     }
   ],
   "never_list": []
