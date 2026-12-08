@@ -532,6 +532,19 @@
         "l": "The Oaks, Westwood Way"
       },
       "note": "DM from @plantbaseduniswarwick, 2 Dec 2026 (PBU Week 9 agenda post DgVPmbZIC-X)"
+    },
+    {
+      "handle": "warwickbenelux",
+      "date": "2026-12-09",
+      "match": "Games Night",
+      "action": "add",
+      "set": {
+        "t": "14:00",
+        "s": "Warwick Benelux Society",
+        "e": "Games Night (first society event)",
+        "l": "FAB 2.47"
+      },
+      "note": "DM from @warwickbenelux, 7 Dec 2026; details from their post Dgn9hvksQqU; added on owner's instruction"
     }
   ],
   "never_list": []
