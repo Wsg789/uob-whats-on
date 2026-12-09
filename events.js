@@ -48,6 +48,7 @@ const EVENTS = [
 {"d": "2026-12-09", "t": "15:30-17:30", "s": "Bubble Tea", "e": "Christmas pyjama party, Boba Tea Society x Women of Colour (no boys)", "l": "Univeristy house, room 103", "h": "bubbleteauob"},
 {"d": "2026-12-09", "t": "16:00-19:00", "s": "Sober Socials", "e": "Weekly sober social", "l": "Murray Learning Centre, Room LG14", "h": "sobersocials"},
 {"d": "2026-12-09", "t": "16:30", "s": "Nuclear and Materials", "e": "Met&Mat Christmas Quiz (School of Metallurgy and Materials)", "l": "GC Lobby, Met&Mat Building", "h": "uobnams"},
+{"d": "2026-12-09", "t": "16:30-18:00", "s": "Birmingham Black and Ethnic Minority Scientists", "e": "Paint and Sip: festive painting social (free for BEaMS members, £2 non-members; tickets on the Guild website)", "l": "Harvey Milk Room, first floor of the Guild", "h": "uob_beams"},
 {"d": "2026-12-09", "t": "17:00-19:00", "s": "BUDS", "e": "Dance classes: Inter Jazz, Xmas Pop-Up", "l": "Amos, Guild of Students", "h": "uobdance"},
 {"d": "2026-12-09", "t": "17:00-19:00", "s": "Hide and Seek Society", "e": "Save Christmas: cops and robbers on campus (ticket money to Birmingham Children's Charity)", "l": "Old Joe (meeting point)", "h": "hideandseek_uob"},
 {"d": "2026-12-09", "t": "17:30", "s": "Ahlul Bayt", "e": "Islamic Dragons Den (Celebration Week finale)", "l": "University of Birmingham – Arts LR4", "h": "uob_absoc"},
