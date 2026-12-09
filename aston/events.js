@@ -22,6 +22,7 @@ const EVENTS = [
 {"d": "2026-12-10", "t": "18:30-20:30", "s": "Hindu Society", "e": "Ice Skating Social + Christmas Markets (ticketed)", "l": "Birmingham", "h": "astonhindusociety"},
 {"d": "2026-12-10", "t": "20:30 (ends at Rosie's around 00:00)", "s": "Punjabi Society", "e": "Punjabi Soc Bar Crawl before Vodakd Rosie's with UoB, Warwick and Coventry Punjabi Societies", "l": "Joes Bar, UOB campus (start), ending at Rosie's", "h": "astonpunjabi"},
 {"d": "2026-12-11", "t": "15:00", "s": "Islamic Society", "e": "Sisters' Volunteers Appreciation for Charity Week volunteers", "l": "MB750", "h": "astonisoc"},
+{"d": "2026-12-11", "t": "18:00-19:30", "s": "Kurdish Society", "e": "First meet and greet (everyone welcome, refreshments provided)", "l": "MB108", "h": "astonkurdsoc"},
 {"d": "2026-12-11", "t": "22:00-03:30 (last entry 22:30)", "s": "Tamil Society", "e": "THULI THULI All White Party (ticketed)", "l": "Nottingham Secret Location", "h": "astontsoc"},
 {"d": "2026-12-12", "t": "09:00-18:00", "s": "Islamic Medical Society", "e": "XCeed 2026 conference with Student BIMA (ticketed)", "l": "Imperial College London", "h": "aston.ims"},
 {"d": "2026-12-12", "t": "14:00-17:00", "s": "Filipino Society", "e": "Volleyball match: Sheffield Filsoc vs Aston Filsoc", "l": "All Saints Sports Centre, S2 2RU", "h": "astonfilsoc"},
