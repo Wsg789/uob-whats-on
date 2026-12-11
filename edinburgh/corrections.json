@@ -31,14 +31,8 @@
       "handle": "uoesocietea",
       "date": "2026-12-16",
       "match": "tea meeting",
-      "action": "add",
-      "set": {
-        "t": "17:30-19:00",
-        "s": "SocieTEA",
-        "e": "Weekly tea meeting",
-        "l": "Chaplaincy Meeting Room 2"
-      },
-      "note": "DM from @uoesocietea, 1 Dec 2026"
+      "action": "remove",
+      "note": "Cancelled: DM from @uoesocietea, 9 Dec 2026"
     }
   ],
   "never_list": []

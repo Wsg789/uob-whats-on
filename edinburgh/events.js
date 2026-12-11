@@ -22,7 +22,6 @@ const EVENTS = [
 {"d": "2026-12-10", "t": "TBC", "s": "Edinburgh University Indonesian Society (PPI Edinburgh)", "e": "NgoPPI Kamis (Thursday coffee chat)", "l": "Not specified", "h": "ppiedinburgh"},
 {"d": "2026-12-11", "t": "20:15-22:45", "s": "New Scotland Dance Society", "e": "Christmas Ceilidh (performances, ceilidh dancing, gift-swap dance)", "l": "Quaker Studio", "h": "eunscds"},
 {"d": "2026-12-13", "t": "17:15-19:15", "s": "Ballroom Dancing Society", "e": "Ice Skating (£16 with skate hire / £12 entry only)", "l": "Murrayfield Ice Rink", "h": "eubds"},
-{"d": "2026-12-16", "t": "17:30-19:00", "s": "SocieTEA", "e": "Weekly tea meeting", "l": "Chaplaincy Meeting Room 2", "h": "uoesocietea"},
 {"d": "2026-12-18", "t": "18:00", "s": "Ukrainian Society", "e": "Christmas Dinner with optional Secret Santa (ticketed)", "l": "AUGB", "h": "edi.ua"},
 {"d": "2026-12-19", "t": "TBC", "s": "Edinburgh University Indonesian Society (PPI Edinburgh)", "e": "Winter Blues Mitigation, Secret Santa and Christmas Potluck", "l": "Not specified", "h": "ppiedinburgh"},
 {"d": "2026-12-26", "t": "TBC", "s": "Edinburgh University Indonesian Society (PPI Edinburgh)", "e": "Pre-Cairngorm ski practice (tentative)", "l": "Not specified", "h": "ppiedinburgh"},
