@@ -10,7 +10,7 @@
 // so phones drop the old cache.
 "use strict";
 
-var CACHE_VERSION = "v4";
+var CACHE_VERSION = "v5";
 var CACHE = "whatson-" + CACHE_VERSION;
 
 var UNIS = ["aston", "bristol", "edinburgh", "imperial", "kcl", "manchester", "nottingham", "qmul", "ucl", "warwick"];
