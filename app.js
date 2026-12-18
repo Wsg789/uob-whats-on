@@ -163,6 +163,25 @@ function whatsonWaitlistUrl() { return typeof WAITLIST_URL === "string" && /^htt
   function cap(s) { s = String(s || ""); return s.charAt(0).toUpperCase() + s.slice(1); }
   if (comingSoon) [".day-rail-wrap", ".tools"].forEach(function (sel) { var n = document.querySelector(sel); if (n) n.style.display = "none"; });
 
+  // Holiday break notice (18 Dec 2026): posting is paused and every account resumes on Mon 11 Jan 2027.
+  // It is added here, under the intro on every university page, and hides itself from BREAK_UNTIL (device's
+  // local midnight), so nothing needs removing. While it shows and a page has no upcoming events, it stands in
+  // for the empty list.
+  var BREAK_UNTIL = new Date(2027, 0, 11);
+  var onBreak = today < BREAK_UNTIL;
+  var breakOnly = onBreak && !events.length;
+  if (onBreak) {
+    var note = document.createElement("aside");
+    note.className = "break-note";
+    note.setAttribute("role", "note");
+    note.innerHTML = "<b>We&rsquo;re on a break for the holidays.</b> " +
+      "<span>Listings " + (comingSoon ? "start" : "are back") + " for term 2 from Monday 11&nbsp;January.</span>" +
+      (comingSoon ? " <span>Societies can message us on Instagram (link at the bottom of the page) to be included.</span>" : "");
+    var introEl = document.querySelector(".intro");
+    if (introEl) { var noteWrap = document.createElement("div"); noteWrap.className = "wrap"; noteWrap.appendChild(note); introEl.parentNode.insertBefore(noteWrap, introEl.nextSibling); }
+    if (breakOnly && !comingSoon) [".day-rail-wrap", ".tools"].forEach(function (sel) { var n = document.querySelector(sel); if (n) n.style.display = "none"; });
+  }
+
   function status(e, mins) {
     if (e.d !== todayIso || e.time.tbc) return "";
     if (mins >= e.time.start && mins < endMins(e)) return "live";
@@ -172,6 +191,12 @@ function whatsonWaitlistUrl() { return typeof WAITLIST_URL === "string" && /^htt
 
   // ---------- header ----------
   function renderSummary() {
+    if (breakOnly) {
+      els.eyebrow.textContent = "Holiday break";
+      els.lede.textContent = "Times and rooms for every society event we can find.";
+      els.updated.textContent = "";
+      return;
+    }
     if (comingSoon) {
       els.eyebrow.textContent = "Coming soon";
       els.lede.textContent = "We are just getting started here.";
@@ -309,6 +334,7 @@ function whatsonWaitlistUrl() { return typeof WAITLIST_URL === "string" && /^htt
   }
 
   function renderList() {
+    if (breakOnly) { els.list.innerHTML = withWaitlist(""); return; }
     if (comingSoon) {
       els.list.innerHTML = withWaitlist('<div class="empty"><b>No events listed yet</b><span>The first weekly list will appear here, with times and rooms. ' +
         "Societies can message us on Instagram (link at the bottom of the page) to be included.</span></div>");

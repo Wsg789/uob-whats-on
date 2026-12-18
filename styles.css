@@ -422,3 +422,14 @@ body.has-install-bar .toast { bottom: calc(76px + env(safe-area-inset-bottom)); 
 .waitlist-privacy:hover { color: var(--accent); }
 .waitlist-close { position: absolute; top: 8px; right: 8px; }
 .install-bar .install-wl { color: var(--accent); font-weight: 600; text-underline-offset: 3px; white-space: nowrap; }
+
+/* ---------- holiday break notice (18 Dec 2026; app.js shows it until 11 Jan 2027) ---------- */
+.break-note {
+  margin: 0 0 22px; padding: 14px 16px; background: var(--accent-soft); border: 1px solid var(--line);
+  border-left: 3px solid var(--accent); border-radius: 8px; font-size: 15px; color: var(--ink-2); max-width: 680px;
+}
+.break-note b { font-family: var(--font-display); font-weight: 700; font-size: 16.5px; letter-spacing: -0.015em; color: var(--ink); }
+@media (max-width: 740px) {
+  .break-note { margin-bottom: 16px; padding: 12px 14px; font-size: 14.5px; }
+  .break-note b { display: block; margin-bottom: 2px; }
+}

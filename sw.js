@@ -10,13 +10,13 @@
 // so phones drop the old cache.
 "use strict";
 
-var CACHE_VERSION = "v5";
+var CACHE_VERSION = "v6";
 var CACHE = "whatson-" + CACHE_VERSION;
 
 var UNIS = ["aston", "bristol", "edinburgh", "imperial", "kcl", "manchester", "nottingham", "qmul", "ucl", "warwick"];
 var SHELL = [
   "/", "/about.html", "/privacy.html", "/nights", "/nights.html",
-  "/styles.css?v=11", "/app.js?v=10", "/nights-app.js?v=8", "/logo-match.js?v=3",
+  "/styles.css?v=12", "/app.js?v=11", "/nights-app.js?v=8", "/logo-match.js?v=3",
   "/favicon.svg", "/manifest.webmanifest",
   "/icons/icon-192.png", "/icons/icon-512.png", "/icons/icon-maskable-512.png", "/icons/apple-touch-icon.png"
 ].concat(UNIS.map(function (u) { return "/" + u + "/"; }));
