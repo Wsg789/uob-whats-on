@@ -10,10 +10,10 @@
 // so phones drop the old cache.
 "use strict";
 
-var CACHE_VERSION = "v7";
+var CACHE_VERSION = "v8";
 var CACHE = "whatson-" + CACHE_VERSION;
 
-var UNIS = ["aston", "bristol", "edinburgh", "imperial", "kcl", "lse", "manchester", "nottingham", "qmul", "ucl", "warwick"];
+var UNIS = ["aston", "bristol", "edinburgh", "imperial", "kcl", "liverpool", "lse", "manchester", "nottingham", "qmul", "ucl", "warwick"];
 var SHELL = [
   "/", "/about.html", "/privacy.html", "/nights", "/nights.html",
   "/styles.css?v=12", "/app.js?v=11", "/nights-app.js?v=8", "/logo-match.js?v=3",
