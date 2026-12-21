@@ -163,19 +163,28 @@ function whatsonWaitlistUrl() { return typeof WAITLIST_URL === "string" && /^htt
   function cap(s) { s = String(s || ""); return s.charAt(0).toUpperCase() + s.slice(1); }
   if (comingSoon) [".day-rail-wrap", ".tools"].forEach(function (sel) { var n = document.querySelector(sel); if (n) n.style.display = "none"; });
 
-  // Holiday break notice (18 Dec 2026): posting is paused and every account resumes on Mon 11 Jan 2027.
+  // Break notice (18 Dec 2026): posting is paused and each account resumes on the Monday its own teaching starts
+  // (21 Dec 2026; same dates as go-live-dates.json in the owner's scripts folder; "" = Birmingham; [month - 1, day] of 2027).
   // It is added here, under the intro on every university page, and hides itself from BREAK_UNTIL (device's
   // local midnight), so nothing needs removing. While it shows and a page has no upcoming events, it stands in
   // for the empty list.
-  var BREAK_UNTIL = new Date(2027, 0, 11);
+  var TERM_STARTS = {
+    "warwick": [0, 11], "edinburgh": [0, 11], "ucl": [0, 11], "imperial": [0, 11], "lse": [0, 11], "exeter": [0, 11], "glasgow": [0, 11], "lancaster": [0, 11],
+    "": [0, 18], "bristol": [0, 18], "aston": [0, 18],
+    "nottingham": [0, 25], "kcl": [0, 25], "qmul": [0, 25], "southampton": [0, 25], "leeds": [0, 25], "newcastle": [0, 25],
+    "manchester": [1, 1], "sussex": [1, 1], "liverpool": [1, 1], "bath": [1, 1], "cardiff": [1, 1],
+    "york": [1, 8], "sheffield": [1, 8], "loughborough": [1, 8]
+  };
+  var termStart = TERM_STARTS[uniPath.replace(/\//g, "")] || [0, 11];
+  var BREAK_UNTIL = new Date(2027, termStart[0], termStart[1]);
   var onBreak = today < BREAK_UNTIL;
   var breakOnly = onBreak && !events.length;
   if (onBreak) {
     var note = document.createElement("aside");
     note.className = "break-note";
     note.setAttribute("role", "note");
-    note.innerHTML = "<b>We&rsquo;re on a break for the holidays.</b> " +
-      "<span>Listings " + (comingSoon ? "start" : "are back") + " for term 2 from Monday 11&nbsp;January.</span>" +
+    note.innerHTML = "<b>" + (comingSoon ? "Coming soon." : "We&rsquo;re on a break between terms.") + "</b> " +
+      "<span>Listings " + (comingSoon ? "start" : "are back") + " for term 2 on Monday " + termStart[1] + "&nbsp;" + (termStart[0] ? "February" : "January") + ".</span>" +
       (comingSoon ? " <span>Societies can message us on Instagram (link at the bottom of the page) to be included.</span>" : "");
     var introEl = document.querySelector(".intro");
     if (introEl) { var noteWrap = document.createElement("div"); noteWrap.className = "wrap"; noteWrap.appendChild(note); introEl.parentNode.insertBefore(noteWrap, introEl.nextSibling); }
@@ -192,7 +201,7 @@ function whatsonWaitlistUrl() { return typeof WAITLIST_URL === "string" && /^htt
   // ---------- header ----------
   function renderSummary() {
     if (breakOnly) {
-      els.eyebrow.textContent = "Holiday break";
+      els.eyebrow.textContent = comingSoon ? "Coming soon" : "Between terms";
       els.lede.textContent = "Times and rooms for every society event we can find.";
       els.updated.textContent = "";
       return;
