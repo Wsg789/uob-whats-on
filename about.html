@@ -15,7 +15,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=13">
+<link rel="stylesheet" href="styles.css?v=14">
+<style>
+.unis { margin: 0 0 12px; }
+.unis summary { width: fit-content; padding-block: 6px; color: var(--accent); font-weight: 500; cursor: pointer; }
+.unis ul { margin: 6px 0 0; padding: 0; list-style: none; columns: 2 240px; column-gap: 24px; }
+.unis li { break-inside: avoid; margin: 0; padding-block: 5px; }
+.ig-pick { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.ig-pick select, .ig-pick a { flex: 1 1 240px; min-width: 0; height: 46px; border-radius: 8px; font: 500 16px/1.2 var(--font-sans); }
+.ig-pick select {
+  appearance: none; -webkit-appearance: none; padding: 0 38px 0 14px; color: var(--ink); cursor: pointer; border: 1px solid var(--line-strong);
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23838790' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E") no-repeat right 14px center / 12px;
+}
+.ig-pick a { display: flex; align-items: center; justify-content: center; padding: 0 18px; background: var(--accent); color: var(--accent-ink); text-decoration: none; }
+.ig-pick a:hover { filter: brightness(1.08); }
+</style>
 <title>About – whatson</title>
 <meta name="description" content="What whatson is, how it started at the University of Birmingham, and how societies can fix or remove a listing.">
 </head>
@@ -37,26 +51,28 @@
 <script>
 // Shared pages follow the student's university (30 Nov 2026): Events, logo and Instagram go to the listing page
 // they last viewed (localStorage "uwo-home", saved by app.js); "Student nights" shows for Birmingham only.
+// With no university saved, Events and the logo go to the welcome page.
 (function () {
   var home = null;
   try { home = localStorage.getItem("uwo-home"); } catch (e) {}
-  if (!home || !/^\/[a-z]+\/$/.test(home)) return;
+  if (home === "/") home = "/birmingham/";   // saved while Birmingham was the homepage (until 23 Dec 2026)
+  if (!home || !/^\/[a-z]+\/$/.test(home)) home = "";
   var uni = home.slice(1, -1);
-  var NAMES = { aston: "Aston", bristol: "Bristol", edinburgh: "Edinburgh", imperial: "Imperial", kcl: "King's", manchester: "Manchester",
+  var NAMES = { birmingham: "Birmingham", aston: "Aston", bristol: "Bristol", edinburgh: "Edinburgh", imperial: "Imperial", kcl: "King's", manchester: "Manchester",
     nottingham: "Nottingham", qmul: "Queen Mary", ucl: "UCL", warwick: "Warwick", lse: "LSE", liverpool: "Liverpool", glasgow: "Glasgow", cardiff: "Cardiff", york: "York", sheffield: "Sheffield", exeter: "Exeter", southampton: "Southampton", leeds: "Leeds", bath: "Bath", lancaster: "Lancaster", loughborough: "Loughborough", newcastle: "Newcastle", sussex: "Sussex" };
   var IG = { aston: "astonwhatson", bristol: "bristolwhatson", edinburgh: "edinburghwhatson", manchester: "uomwhatson",
     nottingham: "nottswhatson", warwick: "warwickwhatson" };
-  if (!NAMES[uni]) return;
+  if (!NAMES[uni]) uni = home = "";
   var head = document.querySelector(".site-head");
   if (head) {
     var links = head.querySelectorAll("a");
     for (var i = 0; i < links.length; i++) {
       var h = links[i].getAttribute("href");
-      if (h === "./" || h === "/") links[i].setAttribute("href", home);
-      else if (h === "nights" || h === "/nights") links[i].parentNode.removeChild(links[i]);
+      if (h === "./" || h === "/") { if (home) links[i].setAttribute("href", home); }
+      else if ((h === "nights" || h === "/nights") && uni !== "birmingham") links[i].parentNode.removeChild(links[i]);
     }
     var sub = head.querySelector(".brand-sub");
-    if (sub) sub.textContent = NAMES[uni] + " society events";
+    if (sub && uni) sub.textContent = NAMES[uni] + " society events";
   }
   document.addEventListener("DOMContentLoaded", function () {
     var a = document.querySelectorAll('footer a[href="https://www.instagram.com/uobwhatson/"]');
@@ -73,9 +89,11 @@
 
     <h2>Where it started</h2>
     <p>whatson began at the University of Birmingham as one page listing every society event on campus for the week ahead, so students could find things to do beyond the societies they already follow, and societies could get their events in front of people who had never heard of them.</p>
-    <p>The same problem exists at every university, so we now run whatson for other universities too, to bring each one&rsquo;s society events together in one place. Pick your university from the list at the top of the events page.</p>
-    <ul>
-      <li><a href="./">University of Birmingham</a>, the original</li>
+    <p>The same problem exists at every university, so we now run whatson for other universities too, to bring each one&rsquo;s society events together in one place.</p>
+    <details class="unis">
+      <summary>See every university</summary>
+      <ul>
+      <li><a href="birmingham/">University of Birmingham</a>, the original</li>
       <li><a href="aston/">Aston University</a></li>
       <li><a href="bath/">University of Bath</a></li>
       <li><a href="bristol/">University of Bristol</a></li>
@@ -100,28 +118,71 @@
       <li><a href="ucl/">University College London (UCL)</a></li>
       <li><a href="warwick/">University of Warwick</a></li>
       <li><a href="york/">University of York</a></li>
-    </ul>
+      </ul>
+    </details>
 
     <h2>How accurate is it?</h2>
     <p>The details are only as good as the post they came from, and plans change. Rooms move, events sell out and things get cancelled after the list is built. <strong>Always check the society&rsquo;s own page before you go</strong>; every listing links to it.</p>
 
     <h2 id="societies">For societies</h2>
-    <p>Listings are free and you do not need to sign up for anything.</p>
-    <ul>
-      <li><strong>To be listed:</strong> put the date, time and room in the caption of your event post. Details that only appear on the poster image are easy to miss.</li>
-      <li><strong>To fix a listing:</strong> message us with the correct details and we will update it as soon as we can.</li>
-      <li><strong>To remove a listing, or stop being listed at all:</strong> message us and we will take it down. You do not need to give a reason.</li>
-    </ul>
-    <div class="callout">
-      <p><strong>Contact:</strong> message the account for your university on Instagram: <a href="https://www.instagram.com/uobwhatson/" target="_blank" rel="noopener">@uobwhatson</a> (Birmingham), <a href="https://www.instagram.com/astonwhatson/" target="_blank" rel="noopener">@astonwhatson</a> (Aston), <a href="https://www.instagram.com/bath.whatson/" target="_blank" rel="noopener">@bath.whatson</a> (Bath), <a href="https://www.instagram.com/bristolwhatson/" target="_blank" rel="noopener">@bristolwhatson</a> (Bristol), <a href="https://www.instagram.com/cardiffwhatson/" target="_blank" rel="noopener">@cardiffwhatson</a> (Cardiff), <a href="https://www.instagram.com/edinburghwhatson/" target="_blank" rel="noopener">@edinburghwhatson</a> (Edinburgh), <a href="https://www.instagram.com/exeterwhatson/" target="_blank" rel="noopener">@exeterwhatson</a> (Exeter), <a href="https://www.instagram.com/uofgwhatson/" target="_blank" rel="noopener">@uofgwhatson</a> (Glasgow), <a href="https://www.instagram.com/imperialwhatson/" target="_blank" rel="noopener">@imperialwhatson</a> (Imperial), <a href="https://www.instagram.com/kclwhatson/" target="_blank" rel="noopener">@kclwhatson</a> (King&rsquo;s), <a href="https://www.instagram.com/lancasterwhatson/" target="_blank" rel="noopener">@lancasterwhatson</a> (Lancaster), <a href="https://www.instagram.com/leeds.whatson/" target="_blank" rel="noopener">@leeds.whatson</a> (Leeds), <a href="https://www.instagram.com/liverpoolwhatson/" target="_blank" rel="noopener">@liverpoolwhatson</a> (Liverpool), <a href="https://www.instagram.com/lborowhatson/" target="_blank" rel="noopener">@lborowhatson</a> (Loughborough), <a href="https://www.instagram.com/lsewhatson/" target="_blank" rel="noopener">@lsewhatson</a> (LSE), <a href="https://www.instagram.com/uomwhatson/" target="_blank" rel="noopener">@uomwhatson</a> (Manchester), <a href="https://www.instagram.com/nclwhatson/" target="_blank" rel="noopener">@nclwhatson</a> (Newcastle), <a href="https://www.instagram.com/nottswhatson/" target="_blank" rel="noopener">@nottswhatson</a> (Nottingham), <a href="https://www.instagram.com/qmulwhatson/" target="_blank" rel="noopener">@qmulwhatson</a> (Queen Mary), <a href="https://www.instagram.com/uoswhatson/" target="_blank" rel="noopener">@uoswhatson</a> (Sheffield), <a href="https://www.instagram.com/soton_whatson/" target="_blank" rel="noopener">@soton_whatson</a> (Southampton), <a href="https://www.instagram.com/sussexwhatson/" target="_blank" rel="noopener">@sussexwhatson</a> (Sussex), <a href="https://www.instagram.com/uclwhatson/" target="_blank" rel="noopener">@uclwhatson</a> (UCL), <a href="https://www.instagram.com/warwickwhatson/" target="_blank" rel="noopener">@warwickwhatson</a> (Warwick) or <a href="https://www.instagram.com/yorkwhatson/" target="_blank" rel="noopener">@yorkwhatson</a> (York).</p>
+    <p>Listings are free and there is nothing to sign up for. Put the date, time and room in your post&rsquo;s caption, because we can miss details that are only on the poster.</p>
+    <p>To fix a listing, take one down or stop being listed, message your university&rsquo;s whatson account on Instagram. You do not need to give a reason.</p>
+    <div class="ig-pick">
+      <select id="ig" aria-label="Your university">
+        <option value="">Choose your university</option>
+        <option value="uobwhatson" data-uni="birmingham">Birmingham</option>
+        <option value="astonwhatson" data-uni="aston">Aston</option>
+        <option value="bath.whatson" data-uni="bath">Bath</option>
+        <option value="bristolwhatson" data-uni="bristol">Bristol</option>
+        <option value="cardiffwhatson" data-uni="cardiff">Cardiff</option>
+        <option value="edinburghwhatson" data-uni="edinburgh">Edinburgh</option>
+        <option value="exeterwhatson" data-uni="exeter">Exeter</option>
+        <option value="uofgwhatson" data-uni="glasgow">Glasgow</option>
+        <option value="imperialwhatson" data-uni="imperial">Imperial</option>
+        <option value="kclwhatson" data-uni="kcl">King&rsquo;s</option>
+        <option value="lancasterwhatson" data-uni="lancaster">Lancaster</option>
+        <option value="leeds.whatson" data-uni="leeds">Leeds</option>
+        <option value="liverpoolwhatson" data-uni="liverpool">Liverpool</option>
+        <option value="lborowhatson" data-uni="loughborough">Loughborough</option>
+        <option value="lsewhatson" data-uni="lse">LSE</option>
+        <option value="uomwhatson" data-uni="manchester">Manchester</option>
+        <option value="nclwhatson" data-uni="newcastle">Newcastle</option>
+        <option value="nottswhatson" data-uni="nottingham">Nottingham</option>
+        <option value="qmulwhatson" data-uni="qmul">Queen Mary</option>
+        <option value="uoswhatson" data-uni="sheffield">Sheffield</option>
+        <option value="soton_whatson" data-uni="southampton">Southampton</option>
+        <option value="sussexwhatson" data-uni="sussex">Sussex</option>
+        <option value="uclwhatson" data-uni="ucl">UCL</option>
+        <option value="warwickwhatson" data-uni="warwick">Warwick</option>
+        <option value="yorkwhatson" data-uni="york">York</option>
+      </select>
+      <a id="ig-link" href="https://www.instagram.com/uobwhatson/" target="_blank" rel="noopener">Open @uobwhatson</a>
     </div>
+    <script>
+    // Contact picker: starts on the university they last viewed ("uwo-home", saved by app.js), then links to its account.
+    (function () {
+      var pick = document.getElementById("ig"), link = document.getElementById("ig-link"), home = null;
+      try { home = localStorage.getItem("uwo-home"); } catch (e) {}
+      function show() {
+        link.hidden = !pick.value;
+        if (!pick.value) return;
+        link.href = "https://www.instagram.com/" + pick.value + "/";
+        link.textContent = "Open @" + pick.value;
+      }
+      if (home === "/") home = "/birmingham/";
+      for (var i = 1; i < pick.options.length; i++) if (home === "/" + pick.options[i].getAttribute("data-uni") + "/") pick.selectedIndex = i;
+      pick.addEventListener("change", show);
+      window.addEventListener("pageshow", show);
+      show();
+    })();
+    </script>
 
     <h2 id="privacy">Privacy</h2>
     <p>whatson has no accounts, no adverts and no cookies. Visits are counted anonymously with GoatCounter, which records the page, the site you came from and your screen size, and stores nothing that identifies you. The only things saved on your device are your saved events, your filter preferences, the university you last looked at (so the installed app opens on it), whether you closed the &ldquo;add to home screen&rdquo; tip, and a copy of the pages so they still open offline. <strong>Saved events stay on your device only</strong>; we just count, anonymously, how often each event is saved. The pages load their fonts from Google Fonts, which means Google receives your IP address when a page loads.</p>
     <p>Read the full <a href="privacy.html">privacy notice</a>.</p>
 
     <h2>Who runs this</h2>
-    <p>whatson is run by students in their own time. It started at the University of Birmingham and is not affiliated with, or endorsed by, any university or students&rsquo; union, including the University of Birmingham, the Guild of Students, Aston University, Aston Students&rsquo; Union, the University of Bristol, Bristol SU, the University of Edinburgh, the Edinburgh University Students&rsquo; Association (EUSA), Imperial College London, Imperial College Union, King&rsquo;s College London, KCLSU, the University of Manchester, the University of Manchester Students&rsquo; Union, the University of Nottingham, the University of Nottingham Students&rsquo; Union, Queen Mary University of London, QMSU, University College London, Students&rsquo; Union UCL, the University of Warwick, Warwick SU, the London School of Economics, LSE Students&rsquo; Union, the University of Liverpool, Liverpool Guild of Students, the University of Glasgow, Glasgow University SRC, Cardiff University, Cardiff University Students&rsquo; Union, the University of York, York SU, the University of Sheffield, Sheffield SU, the University of Exeter, Exeter Students&rsquo; Guild, the University of Southampton, SUSU, the University of Leeds, Leeds University Union, the University of Bath, The SU Bath, Lancaster University, Lancaster University Students&rsquo; Union, Loughborough University, Loughborough Students&rsquo; Union, Newcastle University, Newcastle University Students&rsquo; Union, the University of Sussex or Sussex Students&rsquo; Union.</p>
+    <p>whatson is run by students in their own time. It started at the University of Birmingham and is not affiliated with, or endorsed by, any university or students&rsquo; union.</p>
   </article>
 </main>
 <footer class="site-foot">

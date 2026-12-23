@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Uni What's On",
   "short_name": "What's On",
-  "description": "Unofficial, student-run listing of society events at 10 UK universities: times and rooms for every society event we can find, in one place.",
+  "description": "Unofficial, student-run listing of society events at UK universities: times and rooms for every society event we can find, in one place.",
   "lang": "en-GB",
   "start_url": "/?source=pwa",
   "scope": "/",

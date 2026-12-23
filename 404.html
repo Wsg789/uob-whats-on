@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/styles.css?v=13">
+<link rel="stylesheet" href="/styles.css?v=14">
 <title>Page not found – whatson</title>
 </head>
 <body>
@@ -23,7 +23,7 @@
   <div class="wrap head-inner">
     <div class="brand-group">
       <a class="brand" href="/" aria-label="whatson home">whatson<i>.</i></a>
-      <span class="brand-sub">UoB society events</span>
+      <span class="brand-sub">Uni society events</span>
     </div>
     <nav class="nav" aria-label="Main">
       <a href="/">Events</a>
@@ -36,26 +36,28 @@
 <script>
 // Shared pages follow the student's university (30 Nov 2026): Events, logo and Instagram go to the listing page
 // they last viewed (localStorage "uwo-home", saved by app.js); "Student nights" shows for Birmingham only.
+// With no university saved, Events and the logo go to the welcome page.
 (function () {
   var home = null;
   try { home = localStorage.getItem("uwo-home"); } catch (e) {}
-  if (!home || !/^\/[a-z]+\/$/.test(home)) return;
+  if (home === "/") home = "/birmingham/";   // saved while Birmingham was the homepage (until 23 Dec 2026)
+  if (!home || !/^\/[a-z]+\/$/.test(home)) home = "";
   var uni = home.slice(1, -1);
-  var NAMES = { aston: "Aston", bristol: "Bristol", edinburgh: "Edinburgh", imperial: "Imperial", kcl: "King's", manchester: "Manchester",
+  var NAMES = { birmingham: "Birmingham", aston: "Aston", bristol: "Bristol", edinburgh: "Edinburgh", imperial: "Imperial", kcl: "King's", manchester: "Manchester",
     nottingham: "Nottingham", qmul: "Queen Mary", ucl: "UCL", warwick: "Warwick", lse: "LSE", liverpool: "Liverpool", glasgow: "Glasgow", cardiff: "Cardiff", york: "York", sheffield: "Sheffield", exeter: "Exeter", southampton: "Southampton", leeds: "Leeds", bath: "Bath", lancaster: "Lancaster", loughborough: "Loughborough", newcastle: "Newcastle", sussex: "Sussex" };
   var IG = { aston: "astonwhatson", bristol: "bristolwhatson", edinburgh: "edinburghwhatson", manchester: "uomwhatson",
     nottingham: "nottswhatson", warwick: "warwickwhatson" };
-  if (!NAMES[uni]) return;
+  if (!NAMES[uni]) uni = home = "";
   var head = document.querySelector(".site-head");
   if (head) {
     var links = head.querySelectorAll("a");
     for (var i = 0; i < links.length; i++) {
       var h = links[i].getAttribute("href");
-      if (h === "./" || h === "/") links[i].setAttribute("href", home);
-      else if (h === "nights" || h === "/nights") links[i].parentNode.removeChild(links[i]);
+      if (h === "./" || h === "/") { if (home) links[i].setAttribute("href", home); }
+      else if ((h === "nights" || h === "/nights") && uni !== "birmingham") links[i].parentNode.removeChild(links[i]);
     }
     var sub = head.querySelector(".brand-sub");
-    if (sub) sub.textContent = NAMES[uni] + " society events";
+    if (sub && uni) sub.textContent = NAMES[uni] + " society events";
   }
   document.addEventListener("DOMContentLoaded", function () {
     var a = document.querySelectorAll('footer a[href="https://www.instagram.com/uobwhatson/"]');

@@ -66,8 +66,9 @@ function whatsonWaitlistUrl() { return typeof WAITLIST_URL === "string" && /^htt
   // characters collapsed to "-". It does not depend on row order or the listing's id, so a saved event keeps its
   // state through the 60-second refresh and the weekly rebuild of events.js.
   var SAVED_KEY = "uwo-saved";
-  var uniPath = location.pathname.replace(/index\.html$/, "");   // "/" (Birmingham) or "/warwick/"
+  var uniPath = location.pathname.replace(/index\.html$/, "");   // "/warwick/"
   if (uniPath.slice(-1) !== "/") uniPath += "/";
+  if (uniPath === "/birmingham/") uniPath = "/";   // Birmingham was the homepage until 23 Dec 2026: "/" keeps its saved events and counts
   var uniSlug = (/^\/([a-z]+)\/$/.exec(uniPath) || [0, "uob"])[1];
   function norm(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
   function saveKey(e) { return uniPath + "|" + e.d + "|" + norm(e.h) + "|" + norm(e.e); }
@@ -527,7 +528,7 @@ function whatsonWaitlistUrl() { return typeof WAITLIST_URL === "string" && /^htt
 })();
 
 // Installable app (30 Nov 2026): service worker, remembered university, install hint.
-// The installed app opens "/?source=pwa"; a script in the root index.html sends it on to the saved "uwo-home".
+// The installed app opens "/?source=pwa"; the welcome page (root index.html) sends it on to the saved "uwo-home".
 (function () {
   "use strict";
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(function () {});
@@ -535,10 +536,10 @@ function whatsonWaitlistUrl() { return typeof WAITLIST_URL === "string" && /^htt
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
-  // Remember this listing page ("/" or "/warwick/") as the student's university.
+  // Remember this listing page ("/birmingham/" or "/warwick/") as the student's university.
   var home = location.pathname.replace(/index\.html$/, "");
   if (home.slice(-1) !== "/") home += "/";
-  if (/^\/([a-z]+\/)?$/.test(home)) set("uwo-home", home);
+  if (/^\/[a-z]+\/$/.test(home)) set("uwo-home", home);
 
   // Install hint: a slim bar at the bottom, never inside the installed app, gone for good once dismissed.
   var standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);

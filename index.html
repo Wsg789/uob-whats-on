@@ -12,90 +12,84 @@
 <meta name="apple-mobile-web-app-title" content="What's On">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>
-// Installed app: start_url is "/?source=pwa"; open the university the student last viewed (saved by app.js as "uwo-home").
-(function () { try { if (/[?&]source=pwa(&|$)/.test(location.search)) { var h = localStorage.getItem("uwo-home"); if (h && h !== "/" && /^\/[a-z]+\/$/.test(h)) location.replace(h); } } catch (e) {} })();
+// Welcome page (23 Dec 2026). Anyone with a university saved (localStorage "uwo-home", set by app.js on every listing page)
+// goes straight to it; so does the installed app, which opens "/?source=pwa". "/?choose" always shows this page.
+// Birmingham's list was here before: "/" as the saved university and "#ev-..." event links both mean Birmingham.
+(function () {
+  if (/[?&]choose\b/.test(location.search)) return;
+  var home = null;
+  try { home = localStorage.getItem("uwo-home"); } catch (e) {}
+  if (home === "/" || /^#ev-/.test(location.hash)) home = "/birmingham/";
+  if (home && /^\/[a-z]+\/$/.test(home)) location.replace(home + location.hash);
+})();
 </script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=13">
-<title>whatson – University of Birmingham society events</title>
-<meta name="description" content="Every University of Birmingham society event this week on one page, with times and rooms. Unofficial, updated every Monday.">
-<meta property="og:title" content="whatson – UoB society events">
-<meta property="og:description" content="Every UoB society event this week, with times and rooms.">
+<link rel="stylesheet" href="styles.css?v=14">
+<title>whatson – university society events, in one place</title>
+<meta name="description" content="Every society event at your university this week on one page, with times and rooms. Unofficial and run by students.">
+<meta property="og:title" content="whatson – what's on at your uni">
+<meta property="og:description" content="Every society event at your university this week, with times and rooms.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://uniwhatson.co.uk/og.png">
+<meta property="og:image" content="https://uniwhatson.co.uk/og-uni.png">
 <meta property="og:url" content="https://uniwhatson.co.uk/">
 <link rel="canonical" href="https://uniwhatson.co.uk/">
 <meta name="twitter:card" content="summary_large_image">
+<style>
+body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+.site-head, .site-foot { flex: none; }
+.welcome { flex: 1; width: 100%; display: flex; flex-direction: column; justify-content: center; padding-block: 56px 72px; }
+.welcome h1 { margin: 0; font-family: var(--font-display); font-size: clamp(40px, 9vw, 84px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.08; }
+.welcome label { display: block; }
+.welcome select {
+  display: block; max-width: 100%; margin-top: 0.06em; padding: 0 0.95em 0.08em 0; appearance: none; -webkit-appearance: none; border: 0; border-bottom: 3px solid currentColor; border-radius: 0;
+  font: inherit; letter-spacing: inherit; line-height: 1.2; color: var(--accent); cursor: pointer; text-overflow: ellipsis;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23C6563F' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E") no-repeat right 0.1em center / 0.5em;
+}
+.welcome select:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+.welcome option { font: 400 16px var(--font-sans); letter-spacing: 0; color: var(--ink); background: var(--surface); }
+.welcome p { margin: 28px 0 0; max-width: 40ch; font-size: clamp(16px, 2vw, 19px); color: var(--ink-2); }
+.welcome p a { color: var(--accent); text-underline-offset: 3px; }
+</style>
 </head>
 <body>
 <header class="site-head">
   <div class="wrap head-inner">
-    <div class="brand-group">
-      <a class="brand" href="./" aria-label="whatson home">whatson<i>.</i></a>
-      <label class="uni-pick"><select id="uni" aria-label="Choose your university"><option value="/" selected>Birmingham</option><option value="/aston/">Aston</option><option value="/bath/">Bath</option><option value="/bristol/">Bristol</option><option value="/cardiff/">Cardiff</option><option value="/edinburgh/">Edinburgh</option><option value="/exeter/">Exeter</option><option value="/glasgow/">Glasgow</option><option value="/imperial/">Imperial</option><option value="/kcl/">King's</option><option value="/lancaster/">Lancaster</option><option value="/leeds/">Leeds</option><option value="/liverpool/">Liverpool</option><option value="/loughborough/">Loughborough</option><option value="/lse/">LSE</option><option value="/manchester/">Manchester</option><option value="/newcastle/">Newcastle</option><option value="/nottingham/">Nottingham</option><option value="/qmul/">Queen Mary</option><option value="/sheffield/">Sheffield</option><option value="/southampton/">Southampton</option><option value="/sussex/">Sussex</option><option value="/ucl/">UCL</option><option value="/warwick/">Warwick</option><option value="/york/">York</option></select></label>
-    </div>
+    <a class="brand" href="./" aria-label="whatson home">whatson<i>.</i></a>
     <nav class="nav" aria-label="Main">
-      <a href="./" aria-current="page">Events</a>
-      <a href="nights"><span class="hide-sm">Student nights</span><span class="show-sm">Nights</span></a>
       <a href="about.html">About</a>
-      <a class="hide-sm" href="about.html#societies">For societies</a>
+      <a href="about.html#societies">For societies</a>
     </nav>
   </div>
 </header>
 
-<main>
-  <section class="wrap intro">
-    <div class="eyebrow" id="eyebrow">This week</div>
-    <h1>Society events at Birmingham, in one place.</h1>
-    <p><span id="lede">Times and rooms for every society event we can find.</span> <span id="updated"></span></p>
-  </section>
-
-  <div class="day-rail-wrap">
-    <div class="wrap">
-      <div class="days" id="days" role="group" aria-label="Choose a day"></div>
-    </div>
-  </div>
-
-  <div class="wrap">
-    <div class="tools">
-      <label class="search">
-        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input type="search" id="q" placeholder="Search societies, events or rooms" aria-label="Search all upcoming events" autocomplete="off">
-        <button type="button" class="clear-btn" id="clear-q" aria-label="Clear search" hidden>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
-        </button>
-      </label>
-      <label class="room-toggle">
-        <input type="checkbox" id="room">
-        <span class="switch-track" aria-hidden="true"></span>
-        <span>Only events with a room</span>
-      </label>
-    </div>
-
-    <section class="list" id="list" aria-live="polite"></section>
-    <noscript><p class="empty">This page needs JavaScript to show the event list.</p></noscript>
-  </div>
+<main class="wrap welcome">
+  <h1><label for="uni">What&rsquo;s on at</label>
+    <select id="uni"><option value="">your uni?</option><option value="/birmingham/">Birmingham</option><option value="/aston/">Aston</option><option value="/bath/">Bath</option><option value="/bristol/">Bristol</option><option value="/cardiff/">Cardiff</option><option value="/edinburgh/">Edinburgh</option><option value="/exeter/">Exeter</option><option value="/glasgow/">Glasgow</option><option value="/imperial/">Imperial</option><option value="/kcl/">King's</option><option value="/lancaster/">Lancaster</option><option value="/leeds/">Leeds</option><option value="/liverpool/">Liverpool</option><option value="/loughborough/">Loughborough</option><option value="/lse/">LSE</option><option value="/manchester/">Manchester</option><option value="/newcastle/">Newcastle</option><option value="/nottingham/">Nottingham</option><option value="/qmul/">Queen Mary</option><option value="/sheffield/">Sheffield</option><option value="/southampton/">Southampton</option><option value="/sussex/">Sussex</option><option value="/ucl/">UCL</option><option value="/warwick/">Warwick</option><option value="/york/">York</option></select>
+  </h1>
+  <p>Pick your university to see its society events, with times and rooms.</p>
+  <noscript><p>The picker needs JavaScript. <a href="about.html">Every university is listed on the About page</a>.</p></noscript>
 </main>
 
 <footer class="site-foot">
   <div class="wrap foot-inner">
-    <p><strong>whatson</strong> is an unofficial student project. It is not run by the University of Birmingham or the Guild of Students. Details come from each society&rsquo;s public posts, so check with the society before you travel.</p>
+    <p><strong>whatson</strong> is an unofficial student project. It is not run by any university or students&rsquo; union.</p>
     <nav aria-label="Footer">
       <a href="about.html">About</a>
       <a href="privacy.html">Privacy</a>
-      <a href="about.html#societies">Fix or remove a listing</a>
-      <a href="https://www.instagram.com/uobwhatson/" target="_blank" rel="noopener">Instagram (@uobwhatson)</a>
     </nav>
   </div>
 </footer>
-<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-<script src="events.js"></script>
-<script src="logos.js?v=1"></script>
-<script src="logo-match.js?v=3"></script>
-<script src="app.js?v=13"></script>
+<script>
+(function () {
+  var pick = document.getElementById("uni");
+  pick.addEventListener("change", function () { if (pick.value) location.href = pick.value; });
+  window.addEventListener("pageshow", function () { pick.value = ""; });   // coming back with the Back button
+})();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(function () {});
+</script>
 <script data-goatcounter="https://uobwhatson.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
