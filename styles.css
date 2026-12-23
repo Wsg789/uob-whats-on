@@ -167,6 +167,12 @@ a { color: inherit; }
 .ev-soc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 .ev-soc .ig-arr { font-size: 11px; color: var(--ink-3); margin-left: 2px; }
 .ev-soc a:hover .ig-arr { color: var(--accent); }
+/* booking line under the society name (23 Dec 2026) */
+.ev-book { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 8px; font-size: 13.5px; line-height: 1.35; }
+.book-btn { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 4px 12px; border-radius: 6px; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; }
+.book-btn:hover { filter: brightness(1.08); }
+.book-note { color: var(--ink-2); font-weight: 600; }
+.book-link { display: inline-block; padding: 5px 0; color: var(--accent); }
 .ev-loc { display: flex; align-items: flex-start; gap: 6px; font-size: 13.5px; font-weight: 500; line-height: 1.36; color: var(--ink); padding-top: 2px; min-width: 0; overflow-wrap: anywhere; }
 .ev-loc svg { flex: 0 0 auto; margin-top: 2.5px; color: var(--accent); }
 .ev-loc.none { color: var(--ink-3); font-weight: 400; font-size: 13px; }

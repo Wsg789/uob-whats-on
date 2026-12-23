@@ -279,6 +279,25 @@ function whatsonWaitlistUrl() { return typeof WAITLIST_URL === "string" && /^htt
   var CAL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4"/></svg>';
   var LINK = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
 
+  // Booking (23 Dec 2026): b = signup | ticket | members | full, u = the link or "bio", x = last day to book, p = post id.
+  // Written by publish-scripted.js; rows without b show nothing. Links open the society's own form or ticket page.
+  function bookHtml(e) {
+    var r = e.raw, ticket = r.b === "ticket";
+    if (r.b === "members") return '<div class="ev-book"><span class="book-note">Members only</span></div>';
+    if (!ticket && r.b !== "signup" && r.b !== "full") return "";
+    var post = /^[\w-]{5,20}$/.test(r.p || "") ? "https://www.instagram.com/p/" + r.p + "/" : "";
+    var bio = "https://www.instagram.com/" + encodeURIComponent(e.handle) + "/";
+    function link(cls, url, text) {
+      return '<a class="' + cls + '" href="' + esc(url) + '" target="_blank" rel="noopener nofollow" data-book="' + esc(e.id) + '" aria-label="' + esc(text + ": " + e.name) + '">' + text + ' <span aria-hidden="true">↗</span></a>';
+    }
+    var see = post ? link("book-link", post, "See the post") : link("book-link", bio, "See their Instagram"), html;
+    if (r.b === "full") html = '<span class="book-note">Sold out or full</span>' + see;
+    else if (/^\d{4}-\d{2}-\d{2}$/.test(r.x || "") && r.x < todayIso) html = '<span class="book-note">' + (ticket ? "Tickets were" : "Sign-up was") + " due by " + dateOf(r.x).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) + "</span>" + see;
+    else if (/^https:\/\//.test(r.u || "")) html = link("book-btn", r.u, ticket ? "Get tickets" : "Sign up");
+    else if (r.u === "bio") html = '<span class="book-note">' + (ticket ? "Tickets needed" : "Sign-up needed") + "</span>" + link("book-link", bio, "Link in their bio");
+    else html = '<span class="book-note">' + (ticket ? "Tickets needed" : "Sign-up needed") + "</span>" + see;
+    return '<div class="ev-book">' + html + "</div>";
+  }
   function row(e, mins) {
     var st = status(e, mins), open = state.menu === e.id;
     var cls = "ev" + (st === "live" ? " is-live" : st === "done" ? " done" : "") + (open ? " menu-open" : "") + (state.target === e.id ? " is-target" : "");
@@ -292,7 +311,7 @@ function whatsonWaitlistUrl() { return typeof WAITLIST_URL === "string" && /^htt
       '<div class="ev-body"><h3 class="ev-title">' + esc(e.name) + (st === "live" ? '<span class="badge-live"><i aria-hidden="true"></i>On now</span>' : "") + "</h3>" +
       '<div class="ev-soc">' + (window.whatsonLogos ? whatsonLogos.html(whatsonLogos.forSociety(e.soc, e.handle)) : "") +
       '<a href="https://www.instagram.com/' + encodeURIComponent(e.handle) + '/" target="_blank" rel="noopener" title="@' + esc(e.handle) + ' on Instagram">' +
-      esc(e.soc) + '<span class="ig-arr" aria-hidden="true">↗</span></a></div></div>' +
+      esc(e.soc) + '<span class="ig-arr" aria-hidden="true">↗</span></a></div>' + bookHtml(e) + "</div>" +
       '<div class="ev-loc' + (e.room ? "" : " none") + '">' + (e.room ? PIN : INFO) + "<span>" + esc(loc) + "</span></div>" +
       '<div class="ev-acts"><button type="button" class="icon-btn save-btn" data-save="' + esc(e.id) + '" aria-pressed="' + isSaved(e) + '" aria-label="Save ' + esc(e.name) + '" title="Save on this device">' + HEART + "</button>" +
       '<button type="button" class="icon-btn" data-cal="' + esc(e.id) + '" aria-label="Add ' + esc(e.name) + ' to calendar" aria-haspopup="menu" aria-expanded="' + open + '" title="Add to calendar">' + CAL + "</button>" +
@@ -471,6 +490,16 @@ function whatsonWaitlistUrl() { return typeof WAITLIST_URL === "string" && /^htt
     }
     var cal = t.closest("[data-cal]");
     if (cal) { ev.stopPropagation(); state.menu = state.menu === cal.dataset.cal ? null : cal.dataset.cal; renderList(); return; }
+    var book = t.closest("[data-book]");
+    if (book) {   // anonymous count per event, like saves; the link itself opens as normal
+      var eb = findEvent(book.dataset.book);
+      try {
+        if (eb && window.goatcounter && typeof window.goatcounter.count === "function") {
+          window.goatcounter.count({ path: "book/" + uniSlug + "/" + eb.d + "/" + slug(eb.name), title: "Sign-up link: " + eb.name + " (" + eb.soc + ")", event: true });
+        }
+      } catch (err) {}
+      return;
+    }
     var ics = t.closest("[data-ics]");
     if (ics) { ev.stopPropagation(); var e1 = findEvent(ics.dataset.ics); state.menu = null; renderList(); if (e1) downloadIcs(e1); return; }
     if (t.closest("[data-close]")) { setTimeout(function () { state.menu = null; renderList(); }, 0); return; }
